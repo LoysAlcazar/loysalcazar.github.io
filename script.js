@@ -11,7 +11,6 @@ const main = document.getElementById('panels');
 const panels = document.querySelectorAll('main > section');
 const navLinks = document.querySelectorAll('nav a');
 
-// Move to a panel smoothly
 function goToPanel(target) {
   if (!main || !target) return;
 
@@ -21,11 +20,9 @@ function goToPanel(target) {
   });
 }
 
-// Navigation click
 navLinks.forEach((link) => {
   link.addEventListener('click', (event) => {
-    const targetId = link.getAttribute('href');
-    const target = document.querySelector(targetId);
+    const target = document.querySelector(link.getAttribute('href'));
 
     if (target) {
       event.preventDefault();
@@ -34,7 +31,6 @@ navLinks.forEach((link) => {
   });
 });
 
-// Brand returns to Home
 const brand = document.querySelector('.brand');
 
 if (brand) {
@@ -44,16 +40,14 @@ if (brand) {
   });
 }
 
-// Update active navigation while swiping
 function updateActiveNavigation() {
   if (!main) return;
 
   const currentIndex = Math.round(main.scrollLeft / main.clientWidth);
 
   navLinks.forEach((link) => {
-    const targetId = link.getAttribute('href');
     const targetIndex = Array.from(panels).findIndex(
-      (panel) => '#' + panel.id === targetId
+      (panel) => '#' + panel.id === link.getAttribute('href')
     );
 
     if (targetIndex === currentIndex) {
@@ -72,6 +66,47 @@ if (main) {
   });
 
   window.addEventListener('resize', updateActiveNavigation);
-
   updateActiveNavigation();
+}
+
+// PROFESSIONAL ROLE TYPING ANIMATION
+const typingText = document.getElementById('typing-text');
+
+if (typingText) {
+  const roles = [
+    'BS Information Systems Student',
+    'Aspiring Systems Analyst',
+    'Future IT Professional'
+  ];
+
+  let roleIndex = 0;
+  let charIndex = roles[0].length;
+  let deleting = false;
+
+  function typeRole() {
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+      charIndex--;
+    } else {
+      charIndex++;
+    }
+
+    typingText.textContent = currentRole.substring(0, charIndex);
+
+    let speed = deleting ? 45 : 85;
+
+    if (!deleting && charIndex === currentRole.length) {
+      deleting = true;
+      speed = 1800;
+    } else if (deleting && charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      speed = 350;
+    }
+
+    setTimeout(typeRole, speed);
+  }
+
+  setTimeout(typeRole, 1800);
 }
