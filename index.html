@@ -1,103 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta name="google-site-verification" content="GtyXIM2ROw8fNjDciu2QPTW0RD9ZGd7gA_P-bCt4WKQ" />
+  <meta name="google-site-verification" content="GtyXIM2ROw8fNjDciu2QPTW0RD9ZGd7gA_P-bCt4WKQ" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Personal portfolio of Alladin Alcazar, a BS Information Systems student.">
+  <meta name="theme-color" content="#080d18">
   <title>Alladin Alcazar | Personal Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="site-header">
-    <a class="brand" href="#">AA<span>.</span></a>
-    <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#home">AA<span>.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
-  <main>
-    
-<section class="hero" id="home">
-  <div class="hero-copy">
-    <p class="eyebrow">PERSONAL PORTFOLIO</p>
-    <h1>Hi, I'm <span>Alladin Alcazar.</span></h1>
-    <h2>BS Information Systems Student</h2>
-    <p class="intro">
-      I am a student at Computer Communication Development Institute (CCDI), Sorsogon City. I am continuously learning about technology, information systems, and how digital solutions can help people and organizations.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#projects">View My Projects</a>
-      <a class="btn secondary" href="#contact">Contact Me</a>
-    </div>
-  </div>
 
-  <div class="portrait-wrap">
-    <div class="portrait">
-      <img src="FB_IMG_1795699367607.jpg" alt="Alladin Alcazar">
-    </div>
-    <span class="orbit orbit-one"></span>
-    <span class="orbit orbit-two"></span>
-  </div>
-</section>
+  <main id="panels">
 
-    <section id="about" class="section">
-      <p class="eyebrow">GET TO KNOW ME</p><h2>About Me</h2>
-      <p class="section-text">I am currently taking Bachelor of Science in Information Systems. I enjoy learning how technology supports business processes and helps solve real-world problems. My goal is to improve my technical and communication skills through practice and projects.</p>
-    </section>
-    <section id="skills" class="section">
-      <p class="eyebrow">WHAT I'M LEARNING</p><h2>Skills & Learning Areas</h2>
-      <div class="skill-grid">
-        <div class="skill">HTML & CSS</div><div class="skill">C++</div><div class="skill">Python</div><div class="skill">MySQL</div><div class="skill">Systems Analysis</div><div class="skill">Business Process Management</div>
+    <!-- HOME -->
+    <section class="hero panel" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL PORTFOLIO</p>
+
+        <h1>Hi, I'm <span>Alladin Alcazar.</span></h1>
+
+        <h2>BS Information Systems Student</h2>
+
+        <p class="intro">
+          I am a student at Computer Communication Development Institute
+          (CCDI), Sorsogon City. I am continuously learning about technology,
+          information systems, and how digital solutions can help people
+          and organizations.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#projects">View My Projects</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+        </div>
+
+        <p class="hero-note">Learning today. Building for tomorrow.</p>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="FB_IMG_1795699367607.jpg" alt="Portrait of Alladin Alcazar">
+        </div>
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
       </div>
     </section>
-    <section id="projects" class="section">
-      <p class="eyebrow">MY SCHOOL WORK</p><h2>Projects & Practice</h2>
-      <div class="project-grid">
-        <article class="project"><span>01</span><h3>Entrance Exam Process Analysis</h3><p>A school activity focused on understanding and documenting the entrance examination process.</p></article>
-        <article class="project"><span>02</span><h3>Personal Portfolio Website</h3><p>A simple website that introduces my background, learning areas, and projects.</p></article>
-        <article class="project"><span>03</span><h3>Database Practice</h3><p>Beginner practice in organizing information and working with database concepts.</p></article>
+
+    <!-- ABOUT -->
+    <section class="section panel" id="about">
+      <div class="section-inner about-content">
+        <p class="eyebrow">GET TO KNOW ME</p>
+        <h2>About Me</h2>
+
+        <p class="section-text">
+          I am currently taking Bachelor of Science in Information Systems
+          at Computer Communication Development Institute (CCDI), Sorsogon
+          City. I enjoy learning how technology supports business processes
+          and helps solve real-world problems.
+        </p>
+
+        <p class="section-text">
+          My goal is to improve my technical and communication skills
+          through practice, collaboration, and meaningful projects.
+        </p>
+
+        <div class="about-highlight">
+          <span class="highlight-icon">✦</span>
+          <div>
+            <h3>My Goal</h3>
+            <p>
+              To become an Information Systems professional who can connect
+              technology with real business needs.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
-    
-<section class="section" id="contact"> 
-  <div class="section-heading">
-    <p class="eyebrow">GET IN TOUCH</p>
-    <h2>Let's Connect</h2>
-    <p>Have a question or opportunity? Feel free to reach out.</p>
-  </div>
 
-  <div class="contact-grid">
+    <!-- SKILLS -->
+    <section class="section panel" id="skills">
+      <div class="section-inner">
+        <p class="eyebrow">WHAT I'M LEARNING</p>
+        <h2>Skills &amp; Learning Areas</h2>
+        <p class="section-text">
+          These are the technologies and areas I am currently studying
+          and improving through practice.
+        </p>
 
-    <a class="contact-card" href="mailto:loysalcazar73@gmail.com">
-      <span class="contact-icon">✉</span>
-      <h3>Email</h3>
-      <p>loysalcazar73@gmail.com</p>
-      <span class="contact-action">Send an email →</span>
-    </a>
-    <a class="contact-card"
-       href="https://www.facebook.com/messages/t/loys.alcazar"
-       target="_blank"
-       rel="noopener noreferrer">
-      <span class="contact-icon">●</span>
-      <h3>Messenger</h3>
-      <p>Message me directly</p>
-      <span class="contact-action">Start a conversation →</span>
-    </a>
-    <a class="contact-card" href="tel:09369226704">
-      <span class="contact-icon">☎</span>
-      <h3>Phone</h3>
-      <p>09369226704</p>
-      <span class="contact-action">Call me →</span>
-    </a>
-  </div>
-</section>
+        <div class="skill-grid">
+          <article class="skill">
+            <span class="skill-number">01</span>
+            <h3>HTML &amp; CSS</h3>
+            <p>Building and styling responsive web pages.</p>
+          </article>
 
-    </section> contact">
-      <p class="eyebrow">LET'S CONNECT</p><h2>Contact</h2>
-      <p>Feel free to reach out for school-related collaboration or professional connections.</p>
-      <p class="email">loysalcazar73@gmail.com</p>
-  
+          <article class="skill">
+            <span class="skill-number">02</span>
+            <h3>C++</h3>
+            <p>Learning programming fundamentals and logic.</p>
+          </article>
+
+          <article class="skill">
+            <span class="skill-number">03</span>
+            <h3>Python</h3>
+            <p>Exploring programming and problem-solving.</p>
+          </article>
+
+          <article class="skill">
+            <span class="skill-number">04</span>
+            <h3>MySQL</h3>
+            <p>Understanding databases and data organization.</p>
+          </article>
+
+          <article class="skill">
+            <span class="skill-number">05</span>
+            <h3>Systems Analysis</h3>
+            <p>Understanding systems, requirements, and processes.</p>
+          </article>
+
+          <article class="skill">
+            <span class="skill-number">06</span>
+            <h3>Business Process Management</h3>
+            <p>Studying how organizations improve their workflows.</p>
+          </article>
+        </div>
+      </div>
     </section>
+
+    <!-- PROJECTS -->
+    <section class="section panel" id="projects">
+      <div class="section-inner">
+        <p class="eyebrow">MY SCHOOL WORK</p>
+        <h2>Projects &amp; Practice</h2>
+        <p class="section-text">
+          Selected academic activities and personal practice projects.
+        </p>
+
+        <div class="project-grid">
+          <article class="project">
+            <span class="project-number">01 / ANALYSIS</span>
+            <h3>Entrance Exam Process Analysis</h3>
+            <p>
+              A school activity focused on understanding and documenting
+              the entrance examination process.
+            </p>
+            <span class="project-tag">Systems Analysis</span>
+          </article>
+
+          <article class="project">
+            <span class="project-number">02 / WEB DEVELOPMENT</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              A personal website that introduces my background,
+              learning areas, and projects.
+            </p>
+            <span class="project-tag">HTML &amp; CSS</span>
+          </article>
+
+          <article class="project">
+            <span class="project-number">03 / DATABASE</span>
+            <h3>Database Practice</h3>
+            <p>
+              Beginner practice in organizing information and
+              working with database concepts.
+            </p>
+            <span class="project-tag">MySQL</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section panel" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2>Get In Touch</h2>
+          <p>
+            Have a question or opportunity? Feel free to reach out.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <a class="contact-card" href="mailto:loysalcazar73@gmail.com">
+            <span class="contact-icon">✉</span>
+            <h3>Email</h3>
+            <p>loysalcazar73@gmail.com</p>
+            <span class="contact-action">Send an email ↗</span>
+          </a>
+
+          <a class="contact-card"
+             href="https://www.facebook.com/messages/t/loys.alcazar"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="contact-icon">●</span>
+            <h3>Messenger</h3>
+            <p>Message me directly</p>
+            <span class="contact-action">Start a conversation ↗</span>
+          </a>
+
+          <a class="contact-card" href="tel:09369226704">
+            <span class="contact-icon">☎</span>
+            <h3>Phone</h3>
+            <p>09369226704</p>
+            <span class="contact-action">Call me ↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer>© <span id="year"></span> Alladin Alcazar · Personal Portfolio</footer>
+
+  <footer>
+    © <span id="year"></span> Alladin Alcazar · Personal Portfolio
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
