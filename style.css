@@ -733,3 +733,22 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+/* TYPING ANIMATION */
+
+.hero-subtitle {
+  min-height: 38px;
+  color: #d6e3f7;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: var(--blue);
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
