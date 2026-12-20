@@ -77,7 +77,7 @@ const typingText = document.getElementById("typing-text");
 
 if (typingText) {
   const roles = [
-    "BS Information Systems Student",
+    "BS Information Systems ",
     "Aspiring Systems Analyst",
     "Future IT Professional"
   ];
