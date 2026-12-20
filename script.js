@@ -113,3 +113,108 @@ if (typingText) {
 
   setTimeout(typeRole, 1800);
 }
+// INTERACTIVE SKILL DETAILS
+const skillData = {
+  html: {
+    number: "01",
+    title: "HTML & CSS",
+    description: "Learning how to build and design responsive websites.",
+    details: `
+      <strong>HTML:</strong> Creating website structure.<br>
+      <strong>CSS:</strong> Styling layouts, colors, and animations.<br>
+      <strong>Current Practice:</strong> Personal Portfolio Website.<br>
+      <strong>Level:</strong> Beginner
+    `
+  },
+  cpp: {
+    number: "02",
+    title: "C++",
+    description: "Developing programming logic and problem-solving skills.",
+    details: `
+      <strong>Focus:</strong> Variables, conditions, loops, and functions.<br>
+      <strong>Goal:</strong> Improve programming fundamentals.<br>
+      <strong>Level:</strong> Beginner
+    `
+  },
+  python: {
+    number: "03",
+    title: "Python",
+    description: "Exploring programming through Python.",
+    details: `
+      <strong>Focus:</strong> Basic syntax and programming logic.<br>
+      <strong>Goal:</strong> Build simple programs.<br>
+      <strong>Level:</strong> Beginner
+    `
+  },
+  mysql: {
+    number: "04",
+    title: "MySQL",
+    description: "Learning how to organize and manage database information.",
+    details: `
+      <strong>Focus:</strong> Tables, queries, and database basics.<br>
+      <strong>Goal:</strong> Practice data management.<br>
+      <strong>Level:</strong> Beginner
+    `
+  },
+  systems: {
+    number: "05",
+    title: "Systems Analysis",
+    description: "Understanding how information systems are planned and analyzed.",
+    details: `
+      <strong>Focus:</strong> Requirements and system processes.<br>
+      <strong>Goal:</strong> Understand how systems solve problems.<br>
+      <strong>Level:</strong> Student Learning
+    `
+  },
+  bpm: {
+    number: "06",
+    title: "Business Process Management",
+    description: "Learning how business workflows can be understood and improved.",
+    details: `
+      <strong>Focus:</strong> Process analysis and workflow improvement.<br>
+      <strong>Goal:</strong> Understand efficient business operations.<br>
+      <strong>Level:</strong> Student Learning
+    `
+  }
+};
+
+const skillCards = document.querySelectorAll(".skill");
+const skillModal = document.getElementById("skill-modal");
+const skillClose = document.getElementById("skill-close");
+
+if (skillModal && skillClose) {
+  skillCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const skill = skillData[card.dataset.skill];
+
+      if (!skill) return;
+
+      document.getElementById("skill-modal-number").textContent = skill.number;
+      document.getElementById("skill-modal-title").textContent = skill.title;
+      document.getElementById("skill-modal-description").textContent = skill.description;
+      document.getElementById("skill-modal-details").innerHTML = skill.details;
+
+      skillModal.classList.add("active");
+      skillModal.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  function closeSkillModal() {
+    skillModal.classList.remove("active");
+    skillModal.setAttribute("aria-hidden", "true");
+  }
+
+  skillClose.addEventListener("click", closeSkillModal);
+
+  skillModal.addEventListener("click", (event) => {
+    if (event.target === skillModal) {
+      closeSkillModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeSkillModal();
+    }
+  });
+}
