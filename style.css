@@ -44,133 +44,169 @@ main::-webkit-scrollbar {
   overflow-y: auto;
   scroll-snap-align: start;
 }
-/* =================================
-   PREMIUM CONTACT SECTION
-================================= */
+/* ==========================================
+   ADVANCED INTERACTIVE CONTACT DESIGN
+========================================== */
 
 #contact {
-  position: relative;
-  padding: 70px 25px;
+  padding: 70px 24px;
 }
 
 #contact .section-heading {
   text-align: center;
-  margin-bottom: 40px;
-  animation: contactFade 0.8s ease both;
+  margin-bottom: 42px;
 }
 
 #contact .section-heading h2 {
   font-size: clamp(2rem, 5vw, 3rem);
-  margin: 10px 0;
   letter-spacing: -1px;
+  margin: 12px 0;
 }
 
 #contact .section-heading p {
   line-height: 1.7;
 }
 
-/* CONTACT GRID */
+/* CARD LAYOUT */
 
-.contact-grid {
+#contact .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   max-width: 850px;
-  margin: 0 auto;
+  margin: auto;
 }
 
-/* CONTACT CARDS */
+/* INTERACTIVE CARDS */
 
-.contact-card {
+#contact .contact-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 30px;
+  gap: 13px;
+
   min-height: 190px;
-  overflow: hidden;
+  padding: 28px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(30, 48, 75, 0.95),
-    rgba(15, 28, 48, 0.98)
-  );
+  color: #ffffff !important;
+  text-decoration: none !important;
 
+  background: linear-gradient(135deg, #172942, #101c30);
   border: 1px solid rgba(96, 165, 250, 0.18);
   border-radius: 20px;
 
-  text-decoration: none;
-  color: inherit;
+  overflow: hidden;
+  isolation: isolate;
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 
   transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 
-  animation: contactFade 0.8s ease both;
+  animation: contactAppear 0.7s ease both;
 }
 
-.contact-card:nth-child(2) {
-  animation-delay: 0.15s;
+#contact .contact-card:nth-child(2) {
+  animation-delay: 0.12s;
 }
 
-.contact-card:nth-child(3) {
-  animation-delay: 0.3s;
+#contact .contact-card:nth-child(3) {
+  animation-delay: 0.24s;
   grid-column: 1 / -1;
 }
 
-/* BLUE GLOW EFFECT */
+/* SOFT LIGHT EFFECT */
 
-.contact-card::before {
+#contact .contact-card::before {
   content: "";
   position: absolute;
+  z-index: -1;
+
   width: 180px;
   height: 180px;
   top: -100px;
   right: -80px;
 
-  background: rgba(59, 130, 246, 0.16);
+  background: #2563eb;
+  opacity: 0.12;
+  filter: blur(55px);
   border-radius: 50%;
-  filter: blur(30px);
 
-  transition: 0.4s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.contact-card:hover {
-  transform: translateY(-9px);
-  border-color: #3B82F6;
+#contact .contact-card::after {
+  content: "↗";
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
 
-  box-shadow:
-    0 15px 35px rgba(37, 99, 235, 0.18),
-    0 0 18px rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  font-size: 22px;
+
+  opacity: 0.55;
+  transform: translate(-5px, 5px);
+
+  transition: 0.3s ease;
 }
 
-.contact-card:hover::before {
-  transform: scale(1.6);
-  background: rgba(59, 130, 246, 0.28);
+/* HOVER */
+
+@media (hover: hover) {
+  #contact .contact-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(96, 165, 250, 0.8);
+
+    box-shadow:
+      0 14px 35px rgba(0, 0, 0, 0.25),
+      0 0 22px rgba(37, 99, 235, 0.13);
+  }
+
+  #contact .contact-card:hover::before {
+    opacity: 0.3;
+    transform: scale(1.35);
+  }
+
+  #contact .contact-card:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
 }
 
-/* ICON DESIGN */
+/* CLICK FEEDBACK */
 
-.contact-icon {
+#contact .contact-card:active {
+  transform: scale(0.97);
+  background: #172c49;
+  border-color: #60a5fa;
+}
+
+#contact .contact-card:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 5px;
+}
+
+/* ICON */
+
+#contact .contact-icon {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 55px;
-  height: 55px;
-  border-radius: 16px;
+  width: 58px;
+  height: 58px;
 
-  background: rgba(59, 130, 246, 0.13);
-  border: 1px solid rgba(96, 165, 250, 0.25);
-
-  color: #60A5FA;
-  font-size: 26px;
+  color: #60a5fa;
+  font-size: 25px;
   font-weight: bold;
+
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 17px;
 
   transition:
     transform 0.35s ease,
@@ -178,39 +214,39 @@ main::-webkit-scrollbar {
     box-shadow 0.35s ease;
 }
 
-.contact-card:hover .contact-icon {
-  transform: translateY(-4px) rotate(-5deg);
-  background: rgba(59, 130, 246, 0.25);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
-}
-
-.contact-icon svg {
+#contact .contact-icon svg {
   width: 26px;
   height: 26px;
 }
 
-/* TEXT DESIGN */
-
-.contact-card h3 {
-  margin: 5px 0 0;
-  font-size: 1.15rem;
-  color: #FFFFFF;
+#contact .contact-card:hover .contact-icon {
+  transform: translateY(-3px) scale(1.06);
+  background: rgba(59, 130, 246, 0.22);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.18);
 }
 
-.contact-card p {
-  margin: 0;
-  color: #AAB8CC;
+/* TEXT */
+
+#contact .contact-card h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin: 4px 0 0;
+}
+
+#contact .contact-card p {
+  color: #aab8cc;
   font-size: 0.9rem;
   line-height: 1.6;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
 /* ENTRANCE ANIMATION */
 
-@keyframes contactFade {
+@keyframes contactAppear {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(20px);
   }
 
   to {
@@ -219,33 +255,35 @@ main::-webkit-scrollbar {
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 600px) {
   #contact {
-    padding: 45px 18px;
+    padding: 45px 16px;
   }
 
-  .contact-grid {
+  #contact .contact-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .contact-card {
-    min-height: 150px;
+  #contact .contact-card {
+    min-height: 155px;
     padding: 23px;
   }
 
-  .contact-card:nth-child(3) {
+  #contact .contact-card:nth-child(3) {
     grid-column: auto;
   }
 }
 
-/* ACCESSIBILITY */
+/* REDUCE MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-card,
-  #contact .section-heading {
+  #contact .contact-card,
+  #contact .contact-icon,
+  #contact .contact-card::before,
+  #contact .contact-card::after {
     animation: none;
     transition: none;
   }
