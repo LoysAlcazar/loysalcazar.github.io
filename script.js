@@ -1,28 +1,28 @@
 
 // AUTOMATIC COPYRIGHT YEAR
-const year = document.getElementById('year');
+const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
 // HORIZONTAL PANEL NAVIGATION
-const main = document.getElementById('panels');
-const panels = document.querySelectorAll('main > section');
-const navLinks = document.querySelectorAll('nav a');
+const main = document.getElementById("panels");
+const panels = document.querySelectorAll("main > section");
+const navLinks = document.querySelectorAll("nav a");
 
 function goToPanel(target) {
   if (!main || !target) return;
 
   main.scrollTo({
     left: target.offsetLeft,
-    behavior: 'smooth'
+    behavior: "smooth"
   });
 }
 
 navLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const target = document.querySelector(link.getAttribute('href'));
+  link.addEventListener("click", (event) => {
+    const target = document.querySelector(link.getAttribute("href"));
 
     if (target) {
       event.preventDefault();
@@ -31,12 +31,12 @@ navLinks.forEach((link) => {
   });
 });
 
-const brand = document.querySelector('.brand');
+const brand = document.querySelector(".brand");
 
 if (brand) {
-  brand.addEventListener('click', (event) => {
+  brand.addEventListener("click", (event) => {
     event.preventDefault();
-    goToPanel(document.getElementById('home'));
+    goToPanel(document.getElementById("home"));
   });
 }
 
@@ -50,36 +50,36 @@ function updateActiveNavigation() {
 
   navLinks.forEach((link) => {
     const targetIndex = Array.from(panels).findIndex(
-      (panel) => '#' + panel.id === link.getAttribute('href')
+      (panel) => "#" + panel.id === link.getAttribute("href")
     );
 
     if (targetIndex === currentIndex) {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
     } else {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
+      link.classList.remove("active");
+      link.removeAttribute("aria-current");
     }
   });
 }
 
 if (main) {
-  main.addEventListener('scroll', updateActiveNavigation, {
+  main.addEventListener("scroll", updateActiveNavigation, {
     passive: true
   });
 
-  window.addEventListener('resize', updateActiveNavigation);
+  window.addEventListener("resize", updateActiveNavigation);
   updateActiveNavigation();
 }
 
-// TYPING ANIMATION
-const typingText = document.getElementById('typing-text');
+// AUTOMATIC TYPING ANIMATION
+const typingText = document.getElementById("typing-text");
 
 if (typingText) {
   const roles = [
-    'BS Information Systems Student',
-    'Aspiring Systems Analyst',
-    'Future IT Professional'
+    "BS Information Systems Student",
+    "Aspiring Systems Analyst",
+    "Future IT Professional"
   ];
 
   let roleIndex = 0;
@@ -113,6 +113,7 @@ if (typingText) {
 
   setTimeout(typeRole, 1800);
 }
+
 // INTERACTIVE SKILL DETAILS
 const skillData = {
   html: {
@@ -123,9 +124,10 @@ const skillData = {
       <strong>HTML:</strong> Creating website structure.<br>
       <strong>CSS:</strong> Styling layouts, colors, and animations.<br>
       <strong>Current Practice:</strong> Personal Portfolio Website.<br>
-      <strong>Level:</strong> Beginner
+      <strong>Learning Level:</strong> Beginner
     `
   },
+
   cpp: {
     number: "02",
     title: "C++",
@@ -133,9 +135,10 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Variables, conditions, loops, and functions.<br>
       <strong>Goal:</strong> Improve programming fundamentals.<br>
-      <strong>Level:</strong> Beginner
+      <strong>Learning Level:</strong> Beginner
     `
   },
+
   python: {
     number: "03",
     title: "Python",
@@ -143,9 +146,10 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Basic syntax and programming logic.<br>
       <strong>Goal:</strong> Build simple programs.<br>
-      <strong>Level:</strong> Beginner
+      <strong>Learning Level:</strong> Beginner
     `
   },
+
   mysql: {
     number: "04",
     title: "MySQL",
@@ -153,9 +157,10 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Tables, queries, and database basics.<br>
       <strong>Goal:</strong> Practice data management.<br>
-      <strong>Level:</strong> Beginner
+      <strong>Learning Level:</strong> Beginner
     `
   },
+
   systems: {
     number: "05",
     title: "Systems Analysis",
@@ -163,9 +168,10 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Requirements and system processes.<br>
       <strong>Goal:</strong> Understand how systems solve problems.<br>
-      <strong>Level:</strong> Student Learning
+      <strong>Learning Level:</strong> Student Learning
     `
   },
+
   bpm: {
     number: "06",
     title: "Business Process Management",
@@ -173,7 +179,7 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Process analysis and workflow improvement.<br>
       <strong>Goal:</strong> Understand efficient business operations.<br>
-      <strong>Level:</strong> Student Learning
+      <strong>Learning Level:</strong> Student Learning
     `
   }
 };
@@ -182,39 +188,56 @@ const skillCards = document.querySelectorAll(".skill");
 const skillModal = document.getElementById("skill-modal");
 const skillClose = document.getElementById("skill-close");
 
-if (skillModal && skillClose) {
-  skillCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const skill = skillData[card.dataset.skill];
+const modalNumber = document.getElementById("skill-modal-number");
+const modalTitle = document.getElementById("skill-modal-title");
+const modalDescription = document.getElementById("skill-modal-description");
+const modalDetails = document.getElementById("skill-modal-details");
 
-      if (!skill) return;
+function openSkillModal(skillKey) {
+  const skill = skillData[skillKey];
 
-      document.getElementById("skill-modal-number").textContent = skill.number;
-      document.getElementById("skill-modal-title").textContent = skill.title;
-      document.getElementById("skill-modal-description").textContent = skill.description;
-      document.getElementById("skill-modal-details").innerHTML = skill.details;
+  if (!skill || !skillModal) return;
 
-      skillModal.classList.add("active");
-      skillModal.setAttribute("aria-hidden", "false");
-    });
+  modalNumber.textContent = skill.number;
+  modalTitle.textContent = skill.title;
+  modalDescription.textContent = skill.description;
+  modalDetails.innerHTML = skill.details;
+
+  skillModal.classList.add("active");
+  skillModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  skillClose.focus();
+}
+
+function closeSkillModal() {
+  if (!skillModal) return;
+
+  skillModal.classList.remove("active");
+  skillModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+skillCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    openSkillModal(card.dataset.skill);
   });
+});
 
-  function closeSkillModal() {
-    skillModal.classList.remove("active");
-    skillModal.setAttribute("aria-hidden", "true");
-  }
-
+if (skillClose) {
   skillClose.addEventListener("click", closeSkillModal);
+}
 
+if (skillModal) {
   skillModal.addEventListener("click", (event) => {
     if (event.target === skillModal) {
       closeSkillModal();
     }
   });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeSkillModal();
-    }
-  });
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeSkillModal();
+  }
+});
