@@ -103,7 +103,7 @@ if (typingText) {
       deleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
       speed = 350;
-    } else if (!deleting && charIndex === roles[roleIndex].length) {
+    } else if (!deleting && charIndex === currentRole.length) {
       deleting = true;
       speed = 1800;
     }
