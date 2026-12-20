@@ -40,10 +40,13 @@ if (brand) {
   });
 }
 
+// ACTIVE NAVIGATION
 function updateActiveNavigation() {
   if (!main) return;
 
-  const currentIndex = Math.round(main.scrollLeft / main.clientWidth);
+  const currentIndex = Math.round(
+    main.scrollLeft / main.clientWidth
+  );
 
   navLinks.forEach((link) => {
     const targetIndex = Array.from(panels).findIndex(
@@ -69,7 +72,7 @@ if (main) {
   updateActiveNavigation();
 }
 
-// PROFESSIONAL ROLE TYPING ANIMATION
+// TYPING ANIMATION
 const typingText = document.getElementById('typing-text');
 
 if (typingText) {
@@ -81,7 +84,7 @@ if (typingText) {
 
   let roleIndex = 0;
   let charIndex = roles[0].length;
-  let deleting = false;
+  let deleting = true;
 
   function typeRole() {
     const currentRole = roles[roleIndex];
@@ -96,13 +99,13 @@ if (typingText) {
 
     let speed = deleting ? 45 : 85;
 
-    if (!deleting && charIndex === currentRole.length) {
-      deleting = true;
-      speed = 1800;
-    } else if (deleting && charIndex === 0) {
+    if (deleting && charIndex === 0) {
       deleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
       speed = 350;
+    } else if (!deleting && charIndex === roles[roleIndex].length) {
+      deleting = true;
+      speed = 1800;
     }
 
     setTimeout(typeRole, speed);
