@@ -6,23 +6,43 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// HORIZONTAL PANEL NAVIGATION
+// PROFESSIONAL PANEL NAVIGATION
 const main = document.getElementById("panels");
 const panels = document.querySelectorAll("main > section");
 const navLinks = document.querySelectorAll("nav a");
+const brand = document.querySelector(".brand");
 
 function goToPanel(target) {
   if (!main || !target) return;
 
+  // Update active navigation immediately
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === "#" + target.id;
+
+    link.classList.toggle("active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  // Smoothly navigate to the selected panel
   main.scrollTo({
-    left: target.offsetLeft,
+    left: target.offsetLeft - main.offsetLeft,
     behavior: "smooth"
   });
 }
 
+// Navigation links
 navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
-    const target = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href");
+
+    if (!href || !href.startsWith("#")) return;
+
+    const target = document.querySelector(href);
 
     if (target) {
       event.preventDefault();
@@ -31,8 +51,7 @@ navLinks.forEach((link) => {
   });
 });
 
-const brand = document.querySelector(".brand");
-
+// Brand navigation
 if (brand) {
   brand.addEventListener("click", (event) => {
     event.preventDefault();
@@ -40,9 +59,25 @@ if (brand) {
   });
 }
 
-// ACTIVE NAVIGATION
+// HERO BUTTONS: VIEW PROJECTS AND CONTACT ME
+document.querySelectorAll(".hero-actions a, .hero-buttons a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const href = link.getAttribute("href");
+
+    if (!href || !href.startsWith("#")) return;
+
+    const target = document.querySelector(href);
+
+    if (target) {
+      event.preventDefault();
+      goToPanel(target);
+    }
+  });
+});
+
+// ACTIVE NAVIGATION ON SCROLL
 function updateActiveNavigation() {
-  if (!main) return;
+  if (!main || !panels.length) return;
 
   const currentIndex = Math.round(
     main.scrollLeft / main.clientWidth
@@ -53,11 +88,13 @@ function updateActiveNavigation() {
       (panel) => "#" + panel.id === link.getAttribute("href")
     );
 
-    if (targetIndex === currentIndex) {
-      link.classList.add("active");
+    const isActive = targetIndex === currentIndex;
+
+    link.classList.toggle("active", isActive);
+
+    if (isActive) {
       link.setAttribute("aria-current", "page");
     } else {
-      link.classList.remove("active");
       link.removeAttribute("aria-current");
     }
   });
