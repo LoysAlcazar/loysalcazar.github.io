@@ -298,76 +298,36 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// BACKGROUND MUSIC WITH AUTOPLAY ATTEMPT
+// HIDDEN BACKGROUND MUSIC
 const backgroundMusic = document.getElementById("backgroundMusic");
-const musicToggle = document.getElementById("musicToggle");
-const musicStatus = document.getElementById("musicStatus");
 
-if (backgroundMusic && musicToggle) {
-  const musicIcon = musicToggle.querySelector(".music-icon");
-  const musicLabel = musicToggle.querySelector(".music-label");
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.35;
 
-  function updateMusicButton(isPlaying) {
-    if (musicIcon) {
-      musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
-    }
+  // Attempt autoplay when website opens
+  backgroundMusic.play().catch((error) => {
+    console.log("Autoplay was blocked by the browser:", error);
+  });
 
-    if (musicLabel) {
-      musicLabel.textContent = isPlaying ? "Pause Music" : "Play Music";
-    }
+  // Start music after the visitor's first interaction if autoplay is blocked
+  async function startBackgroundMusic() {
+    if (!backgroundMusic.paused) return;
 
-    musicToggle.classList.toggle("is-playing", isPlaying);
-    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    try {
+      await backgroundMusic.play();
 
-    if (musicStatus) {
-      musicStatus.textContent = isPlaying
-        ? "Now playing"
-        : "Tap Play to start music";
+      document.removeEventListener("pointerdown", startBackgroundMusic);
+      document.removeEventListener("keydown", startBackgroundMusic);
+
+    } catch (error) {
+      console.log("Waiting for another interaction:", error);
     }
   }
 
-  backgroundMusic.volume = 0.45;
-
-  // Attempt autoplay when the website opens
-  backgroundMusic.play()
-    .then(() => {
-      updateMusicButton(true);
-    })
-    .catch((error) => {
-      console.log("Autoplay was blocked by the browser:", error);
-      updateMusicButton(false);
-    });
-
-  // Play and pause button
-  musicToggle.addEventListener("click", async () => {
-    if (backgroundMusic.paused) {
-      try {
-        await backgroundMusic.play();
-        updateMusicButton(true);
-      } catch (error) {
-        console.error("Music playback error:", error);
-
-        if (musicStatus) {
-          musicStatus.textContent = "Unable to play music";
-        }
-      }
-    } else {
-      backgroundMusic.pause();
-      updateMusicButton(false);
-    }
-  });
-
-  backgroundMusic.addEventListener("play", () => {
-    updateMusicButton(true);
-  });
-
-  backgroundMusic.addEventListener("pause", () => {
-    updateMusicButton(false);
-  });
+  document.addEventListener("pointerdown", startBackgroundMusic);
+  document.addEventListener("keydown", startBackgroundMusic);
 
   backgroundMusic.addEventListener("error", () => {
-    if (musicStatus) {
-      musicStatus.textContent = "Audio file could not be loaded";
-    }
+    console.error("Background music file could not be loaded.");
   });
 }
