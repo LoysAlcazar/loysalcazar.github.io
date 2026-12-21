@@ -249,19 +249,41 @@ main::-webkit-scrollbar {
   object-position: center top;
 }
 
+/* RADAR WAVE EFFECT */
+
 .orbit {
   position: absolute;
-  border: 1px solid #4b8bd455;
+  border: 2px solid rgba(75, 139, 212, 0.55);
   border-radius: 50%;
   width: 350px;
   height: 350px;
   pointer-events: none;
+  transform-origin: center;
+  animation: radarWave 4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.orbit-one {
+  animation-delay: 0s;
 }
 
 .orbit-two {
   width: 410px;
   height: 410px;
-  border-color: #4b8bd422;
+  border-color: rgba(75, 139, 212, 0.35);
+  animation-delay: 2s;
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
 }
 
 /* GENERAL SECTIONS */
@@ -733,6 +755,7 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* TYPING ANIMATION */
 
 .hero-subtitle {
@@ -752,7 +775,9 @@ footer {
     opacity: 0;
   }
 }
+
 /* INTERACTIVE SKILL CARDS */
+
 .skill {
   width: 100%;
   text-align: left;
@@ -801,6 +826,7 @@ footer {
 }
 
 /* SKILL POPUP */
+
 .skill-modal {
   position: fixed;
   inset: 0;
