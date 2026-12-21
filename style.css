@@ -213,7 +213,7 @@ main::-webkit-scrollbar {
   letter-spacing: 1px;
 }
 
-/* PROFILE PHOTO */
+/* PROFILE PHOTO - CIRCLE DESIGN */
 
 .portrait-wrap {
   position: relative;
@@ -227,18 +227,24 @@ main::-webkit-scrollbar {
   position: relative;
   z-index: 2;
   width: 270px;
-  height: 340px;
+  height: 270px;
   overflow: hidden;
-  border: 1px solid #385277;
-  border-radius: 26px;
+  border: 3px solid rgba(101, 169, 255, 0.85);
+  border-radius: 50%;
   background: linear-gradient(145deg, #1b3558, #101a2b);
-  box-shadow: 0 25px 70px #0008;
+  box-shadow:
+    0 0 15px rgba(101, 169, 255, 0.35),
+    0 0 35px rgba(37, 99, 235, 0.2),
+    0 25px 70px #0008;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .portrait:hover {
-  transform: translateY(-7px) rotate(1deg);
-  box-shadow: 0 30px 80px #000b;
+  transform: translateY(-7px) scale(1.03);
+  box-shadow:
+    0 0 20px rgba(101, 169, 255, 0.5),
+    0 0 45px rgba(37, 99, 235, 0.3),
+    0 30px 80px #000b;
 }
 
 .portrait img {
@@ -246,7 +252,7 @@ main::-webkit-scrollbar {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 
 /* RADAR WAVE EFFECT */
@@ -575,7 +581,7 @@ footer {
 
   .portrait {
     width: 230px;
-    height: 300px;
+    height: 230px;
   }
 
   .orbit {
@@ -683,8 +689,8 @@ footer {
 
   .portrait {
     width: 155px;
-    height: 195px;
-    border-radius: 20px;
+    height: 155px;
+    border-radius: 50%;
   }
 
   .orbit {
