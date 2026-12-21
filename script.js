@@ -79,7 +79,7 @@ if (typingText) {
   const roles = [
     "BS Information Systems",
     "Aspiring Systems Analyst",
-    "Future IT Professional"
+    "Business Process Enthusiast"
   ];
 
   let roleIndex = 0;
