@@ -907,3 +907,27 @@ footer {
     padding: 28px 20px;
   }
 }
+/* FORCE PROFILE PHOTO TO BE CIRCULAR */
+
+.portrait {
+  width: 270px !important;
+  height: 270px !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  display: block;
+}
+
+.portrait img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+@media (max-width: 600px) {
+  .portrait {
+    width: 155px !important;
+    height: 155px !important;
+  }
+}
