@@ -77,9 +77,9 @@ const typingText = document.getElementById("typing-text");
 
 if (typingText) {
   const roles = [
+    "BS Information Systems",
     "Aspiring Systems Analyst",
-    "Business Systems Enthusiast",
-    "AI & Digital Solutions"
+    "Future IT Professional"
   ];
 
   let roleIndex = 0;
