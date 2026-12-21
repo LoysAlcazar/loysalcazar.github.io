@@ -125,6 +125,24 @@ main::-webkit-scrollbar {
   scroll-snap-stop: always;
 }
 
+/* PROFESSIONAL PANEL FADE TRANSITION */
+
+.panel.is-entering {
+  animation: panelFadeIn 0.65s ease both;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* HOME */
 
 .hero {
@@ -565,7 +583,6 @@ main::-webkit-scrollbar {
   transform: none;
 }
 
-/* Keep contact logos at a consistent size */
 #contact .contact-icon img,
 #contact .contact-icon svg {
   display: block;
