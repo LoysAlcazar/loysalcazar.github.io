@@ -6,16 +6,16 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// PROFESSIONAL PANEL NAVIGATION
+// PROFESSIONAL FADE PANEL NAVIGATION
 const main = document.getElementById("panels");
-const panels = document.querySelectorAll("main > section");
+const panels = document.querySelectorAll("main > .panel");
 const navLinks = document.querySelectorAll("nav a");
 const brand = document.querySelector(".brand");
+const heroButtons = document.querySelectorAll(".actions a");
 
-function goToPanel(target) {
-  if (!main || !target) return;
+let navigationTimer = null;
 
-  // Update active navigation immediately
+function updateActiveLink(target) {
   navLinks.forEach((link) => {
     const isActive = link.getAttribute("href") === "#" + target.id;
 
@@ -27,15 +27,47 @@ function goToPanel(target) {
       link.removeAttribute("aria-current");
     }
   });
-
-  // Smoothly navigate to the selected panel
-  main.scrollTo({
-    left: target.offsetLeft - main.offsetLeft,
-    behavior: "smooth"
-  });
 }
 
-// Navigation links
+function goToPanel(target) {
+  if (!main || !target) return;
+
+  const panelIndex = Array.from(panels).indexOf(target);
+
+  if (panelIndex === -1) return;
+
+  clearTimeout(navigationTimer);
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // Update navigation state
+  updateActiveLink(target);
+
+  // Direct navigation for reduced-motion users
+  if (reduceMotion) {
+    main.scrollLeft = panelIndex * main.clientWidth;
+    return;
+  }
+
+  // Fade out the current panel
+  main.classList.add("is-transitioning");
+
+  // Move to the selected panel after fade-out
+  navigationTimer = setTimeout(() => {
+    main.scrollLeft = panelIndex * main.clientWidth;
+
+    // Fade in the selected panel
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        main.classList.remove("is-transitioning");
+      });
+    });
+  }, 220);
+}
+
+// NAVIGATION LINKS
 navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
@@ -51,7 +83,7 @@ navLinks.forEach((link) => {
   });
 });
 
-// Brand navigation
+// BRAND: RETURN TO HOME
 if (brand) {
   brand.addEventListener("click", (event) => {
     event.preventDefault();
@@ -60,7 +92,7 @@ if (brand) {
 }
 
 // HERO BUTTONS: VIEW PROJECTS AND CONTACT ME
-document.querySelectorAll(".hero-actions a, .hero-buttons a").forEach((link) => {
+heroButtons.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
 
@@ -83,21 +115,11 @@ function updateActiveNavigation() {
     main.scrollLeft / main.clientWidth
   );
 
-  navLinks.forEach((link) => {
-    const targetIndex = Array.from(panels).findIndex(
-      (panel) => "#" + panel.id === link.getAttribute("href")
-    );
+  const currentPanel = panels[currentIndex];
 
-    const isActive = targetIndex === currentIndex;
-
-    link.classList.toggle("active", isActive);
-
-    if (isActive) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
+  if (currentPanel) {
+    updateActiveLink(currentPanel);
+  }
 }
 
 if (main) {
@@ -106,6 +128,7 @@ if (main) {
   });
 
   window.addEventListener("resize", updateActiveNavigation);
+
   updateActiveNavigation();
 }
 
