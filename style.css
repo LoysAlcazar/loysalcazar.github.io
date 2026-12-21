@@ -1112,3 +1112,14 @@ footer {
     font-size: 10px;
   }
 }
+/* MOVE CONTACT ICONS TO THE LEFT */
+
+.contact-icon {
+  transform: translateX(-18px);
+}
+
+@media (max-width: 600px) {
+  .contact-icon {
+    transform: translateX(-22px);
+  }
+}
