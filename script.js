@@ -303,3 +303,43 @@ document.addEventListener("keydown", (event) => {
     closeSkillModal();
   }
 });
+// BACKGROUND MUSIC PLAYER
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
+const musicStatus = document.getElementById("musicStatus");
+
+if (backgroundMusic && musicToggle) {
+  const musicIcon = musicToggle.querySelector(".music-icon");
+  const musicLabel = musicToggle.querySelector(".music-label");
+
+  function updateMusicButton(isPlaying) {
+    if (musicIcon) musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+    if (musicLabel) musicLabel.textContent = isPlaying ? "Pause Music" : "Play Music";
+
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    musicToggle.classList.toggle("is-playing", isPlaying);
+
+    if (musicStatus) {
+      musicStatus.textContent = isPlaying ? "Now playing" : "Music is off";
+    }
+  }
+
+  musicToggle.addEventListener("click", async () => {
+    if (backgroundMusic.paused) {
+      try {
+        backgroundMusic.volume = 0.45;
+        await backgroundMusic.play();
+        updateMusicButton(true);
+      } catch (error) {
+        console.error(error);
+        if (musicStatus) musicStatus.textContent = "Unable to play music.";
+      }
+    } else {
+      backgroundMusic.pause();
+      updateMusicButton(false);
+    }
+  });
+
+  backgroundMusic.addEventListener("play", () => updateMusicButton(true));
+  backgroundMusic.addEventListener("pause", () => updateMusicButton(false));
+}
