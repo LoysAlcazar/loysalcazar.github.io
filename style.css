@@ -979,3 +979,59 @@ footer {
     padding: 28px 20px;
   }
 }
+/* PROFESSIONAL MUSIC PLAYER */
+.music-player {
+  position: fixed;
+  right: 22px;
+  bottom: 62px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(16, 26, 43, 0.95);
+  border: 1px solid rgba(101, 169, 255, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 8px 28px #0006;
+  backdrop-filter: blur(12px);
+}
+
+.music-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  color: #07111f;
+  background: var(--blue);
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.music-toggle:hover {
+  background: #8bc0ff;
+}
+
+.music-status {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.music-toggle.is-playing .music-icon {
+  animation: musicPulse 1s infinite;
+}
+
+@keyframes musicPulse {
+  50% { opacity: 0.4; }
+}
+
+@media (max-width: 600px) {
+  .music-player {
+    right: 12px;
+    bottom: 56px;
+    gap: 7px;
+    padding: 6px 9px;
+  }
+}
