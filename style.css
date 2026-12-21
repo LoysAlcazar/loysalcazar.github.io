@@ -104,13 +104,22 @@ main {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+
+  /* Fade transition when changing panels */
+  opacity: 1;
+  transition: opacity 0.22s ease;
 }
 
 main::-webkit-scrollbar {
   display: none;
+}
+
+main.is-transitioning {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .panel {
@@ -123,24 +132,6 @@ main::-webkit-scrollbar {
   overscroll-behavior-y: contain;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-}
-
-/* PROFESSIONAL PANEL FADE TRANSITION */
-
-.panel.is-entering {
-  animation: panelFadeIn 0.65s ease both;
-}
-
-@keyframes panelFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* HOME */
@@ -673,6 +664,18 @@ footer {
 
 @keyframes blink {
   50% {
+    opacity: 0;
+  }
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.28);
     opacity: 0;
   }
 }
