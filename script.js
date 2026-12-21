@@ -42,23 +42,18 @@ function goToPanel(target) {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // Update navigation state
   updateActiveLink(target);
 
-  // Direct navigation for reduced-motion users
   if (reduceMotion) {
     main.scrollLeft = panelIndex * main.clientWidth;
     return;
   }
 
-  // Fade out the current panel
   main.classList.add("is-transitioning");
 
-  // Move to the selected panel after fade-out
   navigationTimer = setTimeout(() => {
     main.scrollLeft = panelIndex * main.clientWidth;
 
-    // Fade in the selected panel
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         main.classList.remove("is-transitioning");
@@ -91,7 +86,7 @@ if (brand) {
   });
 }
 
-// HERO BUTTONS: VIEW PROJECTS AND CONTACT ME
+// HERO BUTTONS
 heroButtons.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
@@ -128,7 +123,6 @@ if (main) {
   });
 
   window.addEventListener("resize", updateActiveNavigation);
-
   updateActiveNavigation();
 }
 
@@ -303,7 +297,8 @@ document.addEventListener("keydown", (event) => {
     closeSkillModal();
   }
 });
-// BACKGROUND MUSIC PLAYER
+
+// BACKGROUND MUSIC WITH AUTOPLAY ATTEMPT
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicStatus = document.getElementById("musicStatus");
@@ -313,26 +308,48 @@ if (backgroundMusic && musicToggle) {
   const musicLabel = musicToggle.querySelector(".music-label");
 
   function updateMusicButton(isPlaying) {
-    if (musicIcon) musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
-    if (musicLabel) musicLabel.textContent = isPlaying ? "Pause Music" : "Play Music";
+    if (musicIcon) {
+      musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+    }
 
-    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    if (musicLabel) {
+      musicLabel.textContent = isPlaying ? "Pause Music" : "Play Music";
+    }
+
     musicToggle.classList.toggle("is-playing", isPlaying);
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
 
     if (musicStatus) {
-      musicStatus.textContent = isPlaying ? "Now playing" : "Music is off";
+      musicStatus.textContent = isPlaying
+        ? "Now playing"
+        : "Tap Play to start music";
     }
   }
 
+  backgroundMusic.volume = 0.45;
+
+  // Attempt autoplay when the website opens
+  backgroundMusic.play()
+    .then(() => {
+      updateMusicButton(true);
+    })
+    .catch((error) => {
+      console.log("Autoplay was blocked by the browser:", error);
+      updateMusicButton(false);
+    });
+
+  // Play and pause button
   musicToggle.addEventListener("click", async () => {
     if (backgroundMusic.paused) {
       try {
-        backgroundMusic.volume = 0.45;
         await backgroundMusic.play();
         updateMusicButton(true);
       } catch (error) {
-        console.error(error);
-        if (musicStatus) musicStatus.textContent = "Unable to play music.";
+        console.error("Music playback error:", error);
+
+        if (musicStatus) {
+          musicStatus.textContent = "Unable to play music";
+        }
       }
     } else {
       backgroundMusic.pause();
@@ -340,6 +357,17 @@ if (backgroundMusic && musicToggle) {
     }
   });
 
-  backgroundMusic.addEventListener("play", () => updateMusicButton(true));
-  backgroundMusic.addEventListener("pause", () => updateMusicButton(false));
+  backgroundMusic.addEventListener("play", () => {
+    updateMusicButton(true);
+  });
+
+  backgroundMusic.addEventListener("pause", () => {
+    updateMusicButton(false);
+  });
+
+  backgroundMusic.addEventListener("error", () => {
+    if (musicStatus) {
+      musicStatus.textContent = "Audio file could not be loaded";
+    }
+  });
 }
