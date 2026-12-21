@@ -1003,6 +1003,78 @@ footer {
   transform: translateY(-3px);
 }
 
+/* FIXED PROFESSIONAL CONTACT DESIGN */
+
+#contact .section-heading {
+  margin-bottom: 28px;
+}
+
+.contact-grid {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 90px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.contact-icon {
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+/* Keep logos and icons inside their containers */
+.contact-icon svg,
+.contact-icon img {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.contact-card h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+}
+
+.contact-card p {
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.contact-action {
+  margin: 0 0 0 auto;
+  padding: 0;
+  flex-shrink: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+}
+
 /* MOBILE CONTACT DESIGN */
 @media (max-width: 600px) {
   .contact-grid {
