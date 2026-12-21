@@ -72,14 +72,14 @@ if (main) {
   updateActiveNavigation();
 }
 
-// AUTOMATIC TYPING ANIMATION
+// PROFESSIONAL TYPING ANIMATION
 const typingText = document.getElementById("typing-text");
 
 if (typingText) {
   const roles = [
-    "BS Information Systems ",
     "Aspiring Systems Analyst",
-    "Future IT Professional"
+    "Business Systems Enthusiast",
+    "AI & Digital Solutions"
   ];
 
   let roleIndex = 0;
@@ -111,7 +111,7 @@ if (typingText) {
     setTimeout(typeRole, speed);
   }
 
-  setTimeout(typeRole, 1800);
+  setTimeout(typeRole, 3000);
 }
 
 // INTERACTIVE SKILL DETAILS
@@ -168,7 +168,7 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Requirements and system processes.<br>
       <strong>Goal:</strong> Understand how systems solve problems.<br>
-      <strong>Learning Level:</strong> Student Learning
+      <strong>Learning Level:</strong> Developing
     `
   },
 
@@ -179,7 +179,7 @@ const skillData = {
     details: `
       <strong>Focus:</strong> Process analysis and workflow improvement.<br>
       <strong>Goal:</strong> Understand efficient business operations.<br>
-      <strong>Learning Level:</strong> Student Learning
+      <strong>Learning Level:</strong> Developing
     `
   }
 };
@@ -207,7 +207,9 @@ function openSkillModal(skillKey) {
   skillModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 
-  skillClose.focus();
+  if (skillClose) {
+    skillClose.focus();
+  }
 }
 
 function closeSkillModal() {
