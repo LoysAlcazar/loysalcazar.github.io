@@ -291,17 +291,19 @@
   </footer>
 
   
-<!-- BACKGROUND MUSIC -->
+<!-- BACKGROUND MUSIC PLAYER -->
 <div class="music-player">
-  <audio id="backgroundMusic" loop>
-    <source src="alexzavesa-minimal-ambient-technology-632734.mp3" type="audio/mpeg">
+  <audio id="backgroundMusic" preload="metadata" loop>
+    <source src="./alexzavesa-minimal-ambient-technology-632734.mp3" type="audio/mpeg">
   </audio>
 
-  <button id="musicToggle" type="button">
-    ▶ Play Music
+  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">
+    <span class="music-icon">▶</span>
+    <span class="music-label">Play Music</span>
   </button>
-</div>
 
+  <span id="musicStatus" class="music-status">Music is off</span>
+</div>
 <script>
   const music = document.getElementById("backgroundMusic");
   const musicToggle = document.getElementById("musicToggle");
