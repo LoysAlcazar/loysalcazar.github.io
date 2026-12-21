@@ -290,36 +290,35 @@
     © <span id="year"></span> Loys Alcazar · Personal Portfolio
   </footer>
 
-  
-<!-- BACKGROUND MUSIC PLAYER -->
-<div class="music-player">
-  <audio id="backgroundMusic" preload="metadata" loop>
-    <source src="./alexzavesa-minimal-ambient-technology-632734.mp3" type="audio/mpeg">
-  </audio>
+  <!-- BACKGROUND MUSIC PLAYER -->
+  <div class="music-player">
+    <audio id="backgroundMusic" preload="auto" loop>
+      <source src="./alexzavesa-minimal-ambient-technology-632734.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
 
-  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">
-    <span class="music-icon">▶</span>
-    <span class="music-label">Play Music</span>
-  </button>
+    <button
+      id="musicToggle"
+      class="music-toggle"
+      type="button"
+      aria-label="Play background music"
+      aria-pressed="false">
 
-  <span id="musicStatus" class="music-status">Music is off</span>
-</div>
-<script>
-  const music = document.getElementById("backgroundMusic");
-  const musicToggle = document.getElementById("musicToggle");
+      <span class="music-icon" aria-hidden="true">▶</span>
+      <span class="music-label">Play Music</span>
+    </button>
 
-  musicToggle.addEventListener("click", () => {
-    if (music.paused) {
-      music.play();
-      musicToggle.textContent = "Ⅱ Pause Music";
-    } else {
-      music.pause();
-      musicToggle.textContent = "▶ Play Music";
-    }
-  });
-</script>
+    <span
+      id="musicStatus"
+      class="music-status"
+      role="status"
+      aria-live="polite">
+      Tap Play to start music
+    </span>
+  </div>
 
-
+  <!-- MAIN JAVASCRIPT -->
   <script src="script.js"></script>
+
 </body>
 </html>
