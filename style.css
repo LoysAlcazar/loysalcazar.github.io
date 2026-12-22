@@ -771,16 +771,15 @@ footer {
     overflow: hidden;
   }
 
-  .site-header {
-    height: 88px;
-    padding: 12px 18px;
-    gap: 8px;
+  nav {
+  gap: 8px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  padding-left: 0;
+  transform: none;
+  flex-shrink: 0;
   }
-
-  .brand {
-    font-size: 23px;
-  }
-
   nav {
     gap: 11px;
     flex-wrap: nowrap;
