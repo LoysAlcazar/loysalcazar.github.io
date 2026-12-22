@@ -776,8 +776,9 @@ footer {
   flex-wrap: nowrap;
   justify-content: flex-end;
   margin-left: auto;
+  margin-right: 0;
   padding-left: 0;
-  transform: none;
+  transform: translateX(4px);
   flex-shrink: 0;
   }
   
