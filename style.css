@@ -1209,4 +1209,10 @@ body::before {
   }
 
   nav a {
-   
+  /* IPAD / TABLET NAVIGATION ALIGNMENT */
+
+@media (min-width: 601px) and (max-width: 999px) {
+  nav {
+    transform: translateX(-42px);
+  }
+} 
