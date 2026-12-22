@@ -36,6 +36,8 @@ body {
 /* HEADER */
 
 .site-header {
+  position: relative;
+  z-index: 2;
   height: 76px;
   max-width: 1120px;
   margin: auto;
@@ -128,6 +130,8 @@ nav a.active::after {
 /* HORIZONTAL PANELS */
 
 main {
+  position: relative;
+  z-index: 2;
   display: flex;
   width: 100%;
   height: calc(100dvh - 124px);
@@ -675,6 +679,8 @@ nav a:focus-visible {
 /* FOOTER */
 
 footer {
+  position: relative;
+  z-index: 2;
   height: 48px;
   display: grid;
   place-items: center;
@@ -1123,7 +1129,7 @@ body::before {
 .fireflies {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   contain: strict;
@@ -1131,6 +1137,8 @@ body::before {
 
 .firefly {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -1154,6 +1162,7 @@ body::before {
   border-radius: 50%;
   background: rgba(235, 255, 160, 0.25);
   filter: blur(4px);
+  pointer-events: none;
 }
 
 .firefly.glowing {
@@ -1165,7 +1174,7 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .firefly {
+  .fireflies {
     display: none;
   }
 }
