@@ -1188,9 +1188,10 @@ body::before {
 }
 
 /* =====================================
-   DESKTOP SIZE AND LAYOUT IMPROVEMENTS
+   RESPONSIVE HEADER AND DESKTOP LAYOUT
    ===================================== */
 
+/* DESKTOP */
 @media (min-width: 1000px) {
   .site-header {
     max-width: 1280px;
@@ -1206,25 +1207,17 @@ body::before {
   nav {
     gap: 34px;
     padding-left: 20px;
-    transform: none;
   }
+}
 
-  nav a {
-  /* IPAD / TABLET NAVIGATION ALIGNMENT */
-
-@media (min-width: 601px) and (max-width: 999px) {
-  nav {
-    transform: translateX(-42px);
-  }
-} 
-/* IPAD NAVIGATION ALIGNMENT */
-
+/* IPAD PORTRAIT AND SMALL TABLETS */
 @media (min-width: 601px) and (max-width: 900px) {
   .site-header {
+    max-width: 1120px;
+    padding: 0 26px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
     gap: 20px;
-    justify-content: initial;
   }
 
   nav {
@@ -1248,6 +1241,7 @@ body::before {
   }
 }
 
+/* IPAD LANDSCAPE AND SMALL DESKTOP */
 @media (min-width: 901px) and (max-width: 1300px) {
   .site-header {
     max-width: 1120px;
@@ -1255,7 +1249,6 @@ body::before {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
     gap: 45px;
-    justify-content: initial;
   }
 
   nav {
@@ -1266,3 +1259,4 @@ body::before {
     transform: none;
   }
 }
+
