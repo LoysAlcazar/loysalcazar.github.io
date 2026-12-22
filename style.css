@@ -780,6 +780,7 @@ footer {
   transform: none;
   flex-shrink: 0;
   }
+  
   nav {
     gap: 11px;
     flex-wrap: nowrap;
