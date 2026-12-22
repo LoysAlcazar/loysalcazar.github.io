@@ -1082,3 +1082,23 @@ body::before {
     transform: scale(1.08);
   }
 }
+/* NAVIGATION ICONS */
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+nav a:hover .nav-icon,
+nav a.active .nav-icon {
+  color: #8bc0ff;
+}
