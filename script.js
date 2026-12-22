@@ -338,12 +338,6 @@ if (backgroundMusic) {
 
   if (!container) return;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (reducedMotion) return;
-
   const fireflyCount = 14;
   const fireflies = [];
 
@@ -374,6 +368,7 @@ if (backgroundMusic) {
     }, duration);
   }
 
+  // CREATE FIREFLIES
   for (let i = 0; i < fireflyCount; i++) {
     const firefly = document.createElement("span");
 
@@ -393,7 +388,7 @@ if (backgroundMusic) {
     fireflies.push(firefly);
   }
 
-  // Start movement after the initial positions are rendered
+  // START MOVEMENT
   requestAnimationFrame(() => {
     fireflies.forEach((firefly) => {
       setTimeout(() => {
@@ -402,7 +397,7 @@ if (backgroundMusic) {
     });
   });
 
-  // Keep fireflies within the screen after resizing
+  // ADJUST POSITIONS AFTER RESIZING
   window.addEventListener("resize", () => {
     fireflies.forEach((firefly) => {
       const x = random(0, window.innerWidth);
