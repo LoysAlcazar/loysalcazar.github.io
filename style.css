@@ -127,14 +127,6 @@ nav a.active::after {
   width: 100%;
 }
 
-/* DESKTOP NAVIGATION ALIGNMENT */
-
-@media (min-width: 1000px) {
-  nav {
-    transform: translateX(-42px);
-  }
-}
-
 /* HORIZONTAL PANELS */
 
 main {
@@ -329,7 +321,7 @@ main.is-transitioning {
   border-radius: 50% !important;
 }
 
-/* RADAR WAVE - CENTERED AND SMOOTH */
+/* RADAR WAVE */
 
 .orbit {
   position: absolute;
@@ -975,6 +967,10 @@ footer {
     gap: 7px;
     padding: 6px 9px;
   }
+
+  .skill-modal-content {
+    padding: 28px 20px;
+  }
 }
 
 /* ACCESSIBILITY */
@@ -1054,12 +1050,6 @@ footer {
   color: #fff;
   font-size: 30px;
   cursor: pointer;
-}
-
-@media (max-width: 600px) {
-  .skill-modal-content {
-    padding: 28px 20px;
-  }
 }
 
 /* PROFESSIONAL MUSIC PLAYER */
@@ -1155,7 +1145,7 @@ body::before {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  contain: strict;
+  contain: layout style paint;
 }
 
 .firefly {
@@ -1196,17 +1186,11 @@ body::before {
   opacity: 0.12;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fireflies {
-    display: none;
-  }
-}
 /* =====================================
    DESKTOP SIZE AND LAYOUT IMPROVEMENTS
    ===================================== */
 
 @media (min-width: 1000px) {
-
   .site-header {
     max-width: 1280px;
     height: 88px;
@@ -1225,185 +1209,4 @@ body::before {
   }
 
   nav a {
-    font-size: 16px;
-    gap: 8px;
-    padding: 12px 0;
-  }
-
-  .nav-icon {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-    flex-basis: 16px;
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
-    gap: 65px;
-    padding: 45px max(45px, calc((100vw - 1240px) / 2));
-  }
-
-  .hero h1 {
-    font-size: clamp(54px, 5vw, 76px);
-    letter-spacing: -2.5px;
-    line-height: 1.12;
-    margin: 16px 0;
-  }
-
-  .hero h2 {
-    font-size: 27px;
-    margin: 16px 0;
-  }
-
-  .hero-subtitle {
-    min-height: 46px;
-  }
-
-  .intro {
-    max-width: 650px;
-    font-size: 18px;
-    line-height: 1.8;
-  }
-
-  .actions {
-    gap: 16px;
-    margin-top: 32px;
-  }
-
-  .btn {
-    padding: 15px 25px;
-    font-size: 16px;
-    border-radius: 10px;
-  }
-
-  .hero-note {
-    margin-top: 38px;
-    font-size: 14px;
-    letter-spacing: 1.2px;
-  }
-
-  .portrait-wrap {
-    min-height: 480px;
-  }
-
-  .portrait {
-    width: 320px !important;
-    height: 320px !important;
-  }
-
-  .orbit {
-    width: 410px;
-    height: 410px;
-  }
-
-  .orbit-two {
-    width: 470px;
-    height: 470px;
-  }
-}
-
-/* =====================================
-   SMOOTHER RADAR WAVE
-   ===================================== */
-
-.orbit {
-  animation: radarWave 6s cubic-bezier(0.16, 0.65, 0.3, 1) infinite;
-  transform: translate(-50%, -50%) scale(0.72);
-  backface-visibility: hidden;
-}
-
-.orbit-one {
-  animation-delay: 0s;
-}
-
-.orbit-two {
-  animation-delay: 3s;
-}
-
-@keyframes radarWave {
-  0% {
-    transform: translate(-50%, -50%) scale(0.72);
-    opacity: 0;
-  }
-
-  12% {
-    opacity: 0.65;
-  }
-
-  60% {
-    opacity: 0.3;
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* =====================================
-   KEEP TABLET AND MOBILE SIZES
-   ===================================== */
-
-@media (max-width: 999px) {
-  .site-header {
-    height: 76px;
-  }
-
-  .brand {
-    font-size: 26px;
-  }
-
-  nav a {
-    font-size: 14px;
-  }
-
-  .hero h1 {
-    font-size: clamp(40px, 5.5vw, 68px);
-  }
-}
-
-@media (max-width: 600px) {
-  .site-header {
-    height: 88px;
-  }
-
-  .brand {
-    font-size: 23px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
-  .hero h1 {
-    font-size: clamp(34px, 9vw, 45px);
-  }
-
-  .hero h2 {
-    font-size: 18px;
-  }
-
-  .intro {
-    font-size: 13px;
-  }
-
-  .btn {
-    padding: 11px 14px;
-    font-size: 12px;
-  }
-
-  .portrait {
-    width: 155px !important;
-    height: 155px !important;
-  }
-
-  .orbit {
-    width: 220px;
-    height: 220px;
-  }
-
-  .orbit-two {
-    width: 260px;
-    height: 260px;
-  }
-}
+   
