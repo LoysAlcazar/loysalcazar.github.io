@@ -43,10 +43,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 40px;
 }
 
 .brand {
+  flex-shrink: 0;
   font: 800 26px Manrope, sans-serif;
   color: white;
   text-decoration: none;
@@ -63,19 +64,39 @@ body {
 nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  justify-content: flex-end;
+  gap: 28px;
+  margin-left: auto;
+  padding-left: 25px;
 }
 
 nav a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   color: #ffffff;
   text-decoration: none;
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 600;
-  padding: 8px 0;
+  line-height: 1;
+  padding: 10px 0;
   transition:
     color 0.3s ease,
     text-shadow 0.3s ease;
+}
+
+.nav-icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  flex: 0 0 13px;
+  color: #ffffff;
+  stroke-width: 1.8;
+  transition: color 0.3s ease;
 }
 
 nav a::after {
@@ -94,6 +115,11 @@ nav a:hover,
 nav a.active {
   color: #8bc0ff;
   text-shadow: 0 0 12px rgba(101, 169, 255, 0.35);
+}
+
+nav a:hover .nav-icon,
+nav a.active .nav-icon {
+  color: #8bc0ff;
 }
 
 nav a:hover::after,
@@ -692,6 +718,15 @@ footer {
 /* TABLET */
 
 @media (max-width: 900px) {
+  .site-header {
+    gap: 25px;
+  }
+
+  nav {
+    gap: 20px;
+    padding-left: 15px;
+  }
+
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
     gap: 20px;
@@ -728,7 +763,7 @@ footer {
   .site-header {
     height: 88px;
     padding: 12px 18px;
-    gap: 12px;
+    gap: 8px;
   }
 
   .brand {
@@ -736,13 +771,23 @@ footer {
   }
 
   nav {
-    gap: 13px;
-    flex-wrap: wrap;
+    gap: 11px;
+    flex-wrap: nowrap;
     justify-content: flex-end;
+    padding-left: 0;
   }
 
   nav a {
-    font-size: 11px;
+    gap: 4px;
+    font-size: 10px;
+    padding: 8px 0;
+  }
+
+  .nav-icon {
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    flex-basis: 12px;
   }
 
   main {
@@ -1081,37 +1126,4 @@ body::before {
     opacity: 1;
     transform: scale(1.08);
   }
-}
-/
-/* NAVIGATION ICONS - REFINED */
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  white-space: nowrap;
-  line-height: 1;
-}
-
-.nav-icon {
-  display: block;
-  width: 13px;
-  height: 13px;
-  min-width: 13px;
-  flex: 0 0 13px;
-  color: #ffffff;
-  stroke-width: 1.8;
-  transition: color 0.3s ease;
-}
-
-nav a:hover .nav-icon,
-nav a.active .nav-icon {
-  color: #8bc0ff;
 }
