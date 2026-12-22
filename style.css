@@ -127,6 +127,14 @@ nav a.active::after {
   width: 100%;
 }
 
+/* DESKTOP NAVIGATION ALIGNMENT */
+
+@media (min-width: 1000px) {
+  nav {
+    transform: translateX(-42px);
+  }
+}
+
 /* HORIZONTAL PANELS */
 
 main {
@@ -282,6 +290,7 @@ main.is-transitioning {
   display: grid;
   place-items: center;
   min-height: 420px;
+  isolation: isolate;
   animation: fadeUp 1s ease 0.15s both;
 }
 
@@ -320,17 +329,21 @@ main.is-transitioning {
   border-radius: 50% !important;
 }
 
-/* RADAR WAVE */
+/* RADAR WAVE - CENTERED AND SMOOTH */
 
 .orbit {
   position: absolute;
-  border: 2px solid rgba(75, 139, 212, 0.55);
-  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
   width: 350px;
   height: 350px;
+  border: 2px solid rgba(75, 139, 212, 0.55);
+  border-radius: 50%;
   pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.72);
   transform-origin: center;
-  animation: radarWave 4s ease-out infinite;
+  animation: radarWave 5.2s ease-out infinite;
   will-change: transform, opacity;
 }
 
@@ -342,17 +355,25 @@ main.is-transitioning {
   width: 410px;
   height: 410px;
   border-color: rgba(75, 139, 212, 0.35);
-  animation-delay: 2s;
+  animation-delay: 2.6s;
 }
 
 @keyframes radarWave {
   0% {
-    transform: scale(0.82);
-    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.75;
+  }
+
+  65% {
+    opacity: 0.35;
   }
 
   100% {
-    transform: scale(1.28);
+    transform: translate(-50%, -50%) scale(1.18);
     opacity: 0;
   }
 }
@@ -721,6 +742,7 @@ footer {
   nav {
     gap: 20px;
     padding-left: 15px;
+    transform: none;
   }
 
   .hero {
@@ -771,6 +793,7 @@ footer {
     flex-wrap: nowrap;
     justify-content: flex-end;
     padding-left: 0;
+    transform: none;
   }
 
   nav a {
