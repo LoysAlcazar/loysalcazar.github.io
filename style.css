@@ -1082,19 +1082,32 @@ body::before {
     transform: scale(1.08);
   }
 }
-/* NAVIGATION ICONS */
+/
+/* NAVIGATION ICONS - REFINED */
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
 
 nav a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .nav-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
+  display: block;
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  flex: 0 0 13px;
   color: #ffffff;
+  stroke-width: 1.8;
   transition: color 0.3s ease;
 }
 
