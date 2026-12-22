@@ -309,7 +309,7 @@ if (backgroundMusic) {
     console.log("Autoplay was blocked by the browser:", error);
   });
 
-  // Start music after the visitor's first interaction if autoplay is blocked
+  // Start music after the visitor's first interaction if autoplay was blocked
   async function startBackgroundMusic() {
     if (!backgroundMusic.paused) return;
 
@@ -331,3 +331,79 @@ if (backgroundMusic) {
     console.error("Background music file could not be loaded.");
   });
 }
+
+// FIREFLY ANIMATION
+(function initFireflies() {
+  const container = document.getElementById("fireflies");
+
+  if (!container) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) return;
+
+  const fireflyCount = 14;
+  const fireflies = [];
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function moveFirefly(firefly) {
+    const x = random(0, window.innerWidth);
+    const y = random(0, window.innerHeight);
+
+    const duration = random(7000, 16000);
+
+    firefly.style.transitionDuration = `${duration}ms`;
+    firefly.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+    firefly.classList.toggle("glowing", Math.random() > 0.35);
+    firefly.classList.toggle("dim", Math.random() <= 0.35);
+
+    setTimeout(() => {
+      moveFirefly(firefly);
+    }, duration);
+  }
+
+  for (let i = 0; i < fireflyCount; i++) {
+    const firefly = document.createElement("span");
+
+    firefly.className = "firefly";
+
+    const startX = random(0, window.innerWidth);
+    const startY = random(0, window.innerHeight);
+
+    firefly.style.left = "0";
+    firefly.style.top = "0";
+    firefly.style.transform =
+      `translate3d(${startX}px, ${startY}px, 0)`;
+
+    firefly.style.transitionDelay = `${random(0, 1500)}ms`;
+
+    container.appendChild(firefly);
+    fireflies.push(firefly);
+  }
+
+  // Start movement after the initial positions are rendered
+  requestAnimationFrame(() => {
+    fireflies.forEach((firefly) => {
+      setTimeout(() => {
+        moveFirefly(firefly);
+      }, random(500, 3000));
+    });
+  });
+
+  // Keep fireflies within the screen after resizing
+  window.addEventListener("resize", () => {
+    fireflies.forEach((firefly) => {
+      const x = random(0, window.innerWidth);
+      const y = random(0, window.innerHeight);
+
+      firefly.style.transitionDuration = "2s";
+      firefly.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+  });
+})();
