@@ -29,6 +29,8 @@ body {
   font-family: 'DM Sans', sans-serif;
   line-height: 1.65;
   overflow: hidden;
+  position: relative;
+  isolation: isolate;
 }
 
 /* HEADER */
@@ -56,6 +58,8 @@ body {
   color: var(--blue);
 }
 
+/* NAVIGATION */
+
 nav {
   display: flex;
   align-items: center;
@@ -64,12 +68,14 @@ nav {
 
 nav a {
   position: relative;
-  color: var(--muted);
+  color: #ffffff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   padding: 8px 0;
-  transition: color 0.25s ease;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
 nav a::after {
@@ -86,7 +92,8 @@ nav a::after {
 
 nav a:hover,
 nav a.active {
-  color: white;
+  color: #8bc0ff;
+  text-shadow: 0 0 12px rgba(101, 169, 255, 0.35);
 }
 
 nav a:hover::after,
@@ -107,8 +114,6 @@ main {
   scroll-behavior: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
-
-  /* Fade transition when changing panels */
   opacity: 1;
   transition: opacity 0.22s ease;
 }
@@ -202,11 +207,15 @@ main.is-transitioning {
   text-decoration: none;
   font-weight: 700;
   font-size: 14px;
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .primary {
@@ -216,6 +225,7 @@ main.is-transitioning {
 
 .primary:hover {
   background: #8bc0ff;
+  box-shadow: 0 8px 24px rgba(101, 169, 255, 0.25);
 }
 
 .secondary {
@@ -225,6 +235,12 @@ main.is-transitioning {
 
 .secondary:hover {
   background: #172942;
+  border-color: var(--blue);
+  box-shadow: 0 8px 24px rgba(101, 169, 255, 0.12);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .hero-note {
@@ -390,8 +406,11 @@ main.is-transitioning {
   border: 1px solid rgba(101, 169, 255, 0.16);
   border-radius: 16px;
   padding: 22px;
-  transition: transform 0.3s ease, border-color 0.3s ease,
-              background 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .skill:hover {
@@ -523,8 +542,10 @@ main.is-transitioning {
   background: linear-gradient(135deg, #172942, #101c30);
   border: 1px solid rgba(96, 165, 250, 0.18);
   border-radius: 18px;
-  transition: transform 0.3s ease, border-color 0.3s ease,
-              box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 #contact .contact-card::before {
@@ -664,18 +685,6 @@ footer {
 
 @keyframes blink {
   50% {
-    opacity: 0;
-  }
-}
-
-@keyframes radarWave {
-  0% {
-    transform: scale(0.82);
-    opacity: 0.85;
-  }
-
-  100% {
-    transform: scale(1.28);
     opacity: 0;
   }
 }
@@ -893,6 +902,15 @@ footer {
     height: 48px;
     font-size: 11px;
   }
+
+  /* MOBILE MUSIC PLAYER */
+
+  .music-player {
+    right: 12px;
+    bottom: 56px;
+    gap: 7px;
+    padding: 6px 9px;
+  }
 }
 
 /* ACCESSIBILITY */
@@ -979,7 +997,9 @@ footer {
     padding: 28px 20px;
   }
 }
+
 /* PROFESSIONAL MUSIC PLAYER */
+
 .music-player {
   position: fixed;
   right: 22px;
@@ -1024,25 +1044,12 @@ footer {
 }
 
 @keyframes musicPulse {
-  50% { opacity: 0.4; }
-}
-
-@media (max-width: 600px) {
-  .music-player {
-    right: 12px;
-    bottom: 56px;
-    gap: 7px;
-    padding: 6px 9px;
+  50% {
+    opacity: 0.4;
   }
 }
-/* =================================
-   PROFESSIONAL BACKGROUND GLOW
-================================= */
 
-body {
-  position: relative;
-  isolation: isolate;
-}
+/* PROFESSIONAL BACKGROUND GLOW */
 
 body::before {
   content: "";
@@ -1050,7 +1057,6 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
   background:
     radial-gradient(
       circle at 15% 25%,
@@ -1062,7 +1068,6 @@ body::before {
       rgba(59, 130, 246, 0.10),
       transparent 32%
     );
-
   animation: ambientGlow 10s ease-in-out infinite alternate;
 }
 
@@ -1076,37 +1081,4 @@ body::before {
     opacity: 1;
     transform: scale(1.08);
   }
-}
-
-/* =================================
-   PROFESSIONAL BUTTON HOVER
-================================= */
-
-.btn {
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-}
-
-.primary:hover {
-  background: #8bc0ff;
-  box-shadow:
-    0 8px 24px rgba(101, 169, 255, 0.25);
-}
-
-.secondary:hover {
-  background: #172942;
-  border-color: var(--blue);
-  box-shadow:
-    0 8px 24px rgba(101, 169, 255, 0.12);
-}
-
-.btn:active {
-  transform: translateY(-1px) scale(0.98);
 }
