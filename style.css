@@ -1035,3 +1035,78 @@ footer {
     padding: 6px 9px;
   }
 }
+/* =================================
+   PROFESSIONAL BACKGROUND GLOW
+================================= */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(37, 99, 235, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(59, 130, 246, 0.10),
+      transparent 32%
+    );
+
+  animation: ambientGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes ambientGlow {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =================================
+   PROFESSIONAL BUTTON HOVER
+================================= */
+
+.btn {
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.primary:hover {
+  background: #8bc0ff;
+  box-shadow:
+    0 8px 24px rgba(101, 169, 255, 0.25);
+}
+
+.secondary:hover {
+  background: #172942;
+  border-color: var(--blue);
+  box-shadow:
+    0 8px 24px rgba(101, 169, 255, 0.12);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
