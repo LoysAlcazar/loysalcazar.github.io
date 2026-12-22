@@ -351,6 +351,13 @@ if (backgroundMusic) {
     return Math.random() * (max - min) + min;
   }
 
+  function setFireflyBrightness(firefly) {
+    const isGlowing = Math.random() > 0.35;
+
+    firefly.classList.toggle("glowing", isGlowing);
+    firefly.classList.toggle("dim", !isGlowing);
+  }
+
   function moveFirefly(firefly) {
     const x = random(0, window.innerWidth);
     const y = random(0, window.innerHeight);
@@ -360,8 +367,7 @@ if (backgroundMusic) {
     firefly.style.transitionDuration = `${duration}ms`;
     firefly.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
-    firefly.classList.toggle("glowing", Math.random() > 0.35);
-    firefly.classList.toggle("dim", Math.random() <= 0.35);
+    setFireflyBrightness(firefly);
 
     setTimeout(() => {
       moveFirefly(firefly);
