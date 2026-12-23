@@ -332,25 +332,45 @@ if (backgroundMusic) {
   });
 }
 
-// REALISTIC BUTTERFLY ANIMATION
+// NATURAL BUTTERFLY FLIGHT
 (function initButterflies() {
   const container = document.getElementById("fireflies");
-
   if (!container) return;
 
-  const butterflyCount = 3;
+  const butterflyCount = 2;
   const butterflies = [];
 
   function random(min, max) {
     return Math.random() * (max - min) + min;
   }
 
+  function createFlightPath(fly) {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const startX = fly.x;
+    const startY = fly.y;
+
+    const endX = random(40, Math.max(41, width - 40));
+    const endY = random(70, Math.max(71, height - 70));
+
+    fly.path = {
+      startX,
+      startY,
+      endX,
+      endY,
+      controlX1: startX + random(-150, 150),
+      controlY1: startY + random(-120, 120),
+      controlX2: endX + random(-150, 150),
+      controlY2: endY + random(-120, 120),
+      duration: random(9000, 16000),
+      startTime: null
+    };
+  }
+
   for (let i = 0; i < butterflyCount; i++) {
     const butterfly = document.createElement("span");
     butterfly.className = "butterfly";
-
-    const body = document.createElement("span");
-    body.className = "butterfly-body";
 
     const leftWing = document.createElement("span");
     leftWing.className = "butterfly-wing wing-left";
@@ -358,36 +378,80 @@ if (backgroundMusic) {
     const rightWing = document.createElement("span");
     rightWing.className = "butterfly-wing wing-right";
 
-    butterfly.appendChild(leftWing);
-    butterfly.appendChild(rightWing);
-    butterfly.appendChild(body);
+    const body = document.createElement("span");
+    body.className = "butterfly-body";
+
+    butterfly.append(leftWing, rightWing, body);
     container.appendChild(butterfly);
 
-    butterflies.push({
+    const fly = {
       element: butterfly,
-      x: random(40, window.innerWidth - 40),
-      y: random(80, window.innerHeight - 80),
-      phase: random(0, Math.PI * 2),
-      speed: random(0.18, 0.35),
-      rangeX: random(35, 85),
-      rangeY: random(25, 65),
-      rotation: random(-12, 12)
-    });
+      x: random(50, window.innerWidth - 50),
+      y: random(100, window.innerHeight - 100),
+      phase: random(0, 2000),
+      path: null
+    };
+
+    createFlightPath(fly);
+    butterflies.push(fly);
   }
 
   function animate(time) {
-    const elapsed = time / 1000;
-
     butterflies.forEach((fly) => {
-      const t = elapsed * fly.speed + fly.phase;
+      const path = fly.path;
 
-      const x = fly.x + Math.sin(t) * fly.rangeX;
-      const y = fly.y + Math.cos(t * 0.8) * fly.rangeY;
+      if (path.startTime === null) {
+        path.startTime = time + fly.phase;
+      }
 
-      const rotation = fly.rotation + Math.sin(t) * 12;
+      let progress = Math.max(
+        0,
+        Math.min(1, (time - path.startTime) / path.duration)
+      );
+
+      const t = progress;
+      const inverse = 1 - t;
+
+      const x =
+        inverse ** 3 * path.startX +
+        3 * inverse ** 2 * t * path.controlX1 +
+        3 * inverse * t ** 2 * path.controlX2 +
+        t ** 3 * path.endX;
+
+      const y =
+        inverse ** 3 * path.startY +
+        3 * inverse ** 2 * t * path.controlY1 +
+        3 * inverse * t ** 2 * path.controlY2 +
+        t ** 3 * path.endY;
+
+      const nextT = Math.min(1, t + 0.01);
+      const nextInverse = 1 - nextT;
+
+      const nextX =
+        nextInverse ** 3 * path.startX +
+        3 * nextInverse ** 2 * nextT * path.controlX1 +
+        3 * nextInverse * nextT ** 2 * path.controlX2 +
+        nextT ** 3 * path.endX;
+
+      const nextY =
+        nextInverse ** 3 * path.startY +
+        3 * nextInverse ** 2 * nextT * path.controlY1 +
+        3 * nextInverse * nextT ** 2 * path.controlY2 +
+        nextT ** 3 * path.endY;
+
+      const angle = Math.atan2(nextY - y, nextX - x) * 180 / Math.PI;
+
+      const bob = Math.sin(time / 700 + fly.phase) * 5;
+
+      fly.x = x;
+      fly.y = y;
 
       fly.element.style.transform =
-        `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
+        `translate3d(${x}px, ${y + bob}px, 0) rotate(${angle}deg)`;
+
+      if (progress >= 1) {
+        createFlightPath(fly);
+      }
     });
 
     requestAnimationFrame(animate);
@@ -397,8 +461,9 @@ if (backgroundMusic) {
 
   window.addEventListener("resize", () => {
     butterflies.forEach((fly) => {
-      fly.x = random(40, window.innerWidth - 40);
-      fly.y = random(80, window.innerHeight - 80);
+      fly.x = random(50, window.innerWidth - 50);
+      fly.y = random(100, window.innerHeight - 100);
+      createFlightPath(fly);
     });
   });
 })();
