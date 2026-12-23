@@ -1165,80 +1165,215 @@ body::before {
 }
 
 /* =====================================
-   DESKTOP / COMPUTER VIEW
+   PC / DESKTOP VIEW
    ===================================== */
 
-@media (min-width: 1301px) {
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
 
   /* HEADER */
 
   .site-header {
-    max-width: 1360px;
-    padding: 0 40px;
-    gap: 50px;
+    width: 100%;
+    max-width: 1500px;
+    height: 88px;
+    padding: 0 65px;
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
   }
 
   .brand {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   nav {
-    gap: 32px;
-    padding-left: 30px;
+    gap: 36px;
+    padding-left: 0;
+    margin-left: auto;
+    margin-right: 0;
   }
 
   nav a {
-    font-size: 15px;
-    gap: 7px;
+    font-size: 16px;
+    gap: 8px;
   }
 
   .nav-icon {
-    width: 15px;
-    height: 15px;
-    min-width: 15px;
-    flex-basis: 15px;
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    flex-basis: 17px;
   }
 
   /* HOME LAYOUT */
 
   .hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
-    gap: 65px;
-    padding-left: max(40px, calc((100vw - 1240px) / 2));
-    padding-right: max(40px, calc((100vw - 1240px) / 2));
+    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 0.8fr);
+    gap: 85px;
+    padding: 55px max(65px, calc((100vw - 1380px) / 2));
   }
 
   .hero h1 {
-    font-size: clamp(58px, 5vw, 74px);
+    font-size: clamp(60px, 5vw, 82px);
+    line-height: 1.12;
   }
 
   .hero h2 {
-    font-size: 24px;
+    font-size: 27px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
   }
 
   .intro {
-    font-size: 16px;
-    max-width: 620px;
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.8;
   }
 
+  .btn {
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+
+  .hero-note {
+    font-size: 13px;
+  }
+
+  /* PROFILE PHOTO */
+
   .portrait-wrap {
-    min-height: 470px;
+    min-height: 500px;
   }
 
   .portrait {
-    width: 310px !important;
-    height: 310px !important;
+    width: 340px !important;
+    height: 340px !important;
   }
 
+  /* SMOOTHER RADAR WAVE */
+
   .orbit {
-    width: 390px;
-    height: 390px;
+    width: 420px;
+    height: 420px;
+    animation: radarWave 5.6s linear infinite;
+    transform: translate3d(-50%, -50%, 0) scale(0.72);
+    will-change: transform, opacity;
   }
 
   .orbit-two {
-    width: 450px;
-    height: 450px;
+    width: 490px;
+    height: 490px;
+    animation-delay: 2.8s;
   }
 
-}
+  @keyframes radarWave {
+    0% {
+      transform: translate3d(-50%, -50%, 0) scale(0.72);
+      opacity: 0;
+    }
 
+    15% {
+      opacity: 0.7;
+    }
+
+    70% {
+      opacity: 0.3;
+    }
+
+    100% {
+      transform: translate3d(-50%, -50%, 0) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  /* GENERAL SECTIONS */
+
+  .section {
+    padding: 65px 60px;
+  }
+
+  .section-inner {
+    max-width: 1280px;
+  }
+
+  .section h2 {
+    font-size: clamp(40px, 3.5vw, 50px);
+  }
+
+  .section-text {
+    max-width: 850px;
+    font-size: 16px;
+  }
+
+  /* SKILLS AND PROJECTS */
+
+  .skill-grid,
+  .project-grid {
+    gap: 22px;
+    margin-top: 38px;
+  }
+
+  .skill,
+  .project {
+    padding: 28px;
+  }
+
+  .skill h3 {
+    font-size: 19px;
+  }
+
+  .skill p,
+  .project p {
+    font-size: 15px;
+  }
+
+  .project h3 {
+    font-size: 21px;
+  }
+
+  /* CONTACT */
+
+  #contact .contact-grid {
+    max-width: 850px;
+    gap: 18px;
+  }
+
+  #contact .contact-card {
+    min-height: 115px;
+    padding: 22px 26px;
+  }
+
+  #contact .contact-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+  }
+
+  #contact .contact-icon img,
+  #contact .contact-icon svg {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+  }
+
+  #contact .contact-card h3 {
+    font-size: 18px;
+  }
+
+  #contact .contact-card p {
+    font-size: 15px;
+  }
+
+  #contact .contact-action {
+    font-size: 13px;
+  }
+
+  /* FOOTER */
+
+  footer {
+    font-size: 13px;
+  }
+}
