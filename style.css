@@ -1143,35 +1143,36 @@ body::before {
 
 
 
+
 /* =====================================
-   REALISTIC SIDE-FLYING BUTTERFLIES
+   BLUE MORPHO-INSPIRED BUTTERFLIES
    ===================================== */
 
 .butterfly {
   position: absolute;
   left: 0;
   top: 0;
-  width: 46px;
-  height: 40px;
-  opacity: 0.82;
+  width: 76px;
+  height: 58px;
+  opacity: 0.88;
   pointer-events: none;
   will-change: transform;
   transform-origin: center;
-  filter: drop-shadow(0 0 5px rgba(95, 160, 255, 0.25));
+  filter: drop-shadow(0 0 7px rgba(75, 145, 255, 0.3));
 }
 
 .butterfly-body {
   position: absolute;
   z-index: 3;
-  left: 21px;
-  top: 8px;
+  left: 36px;
+  top: 13px;
   width: 4px;
-  height: 23px;
+  height: 32px;
   border-radius: 50%;
   background: linear-gradient(
     90deg,
     #10182b,
-    #a8c7ed,
+    #b9d8ff,
     #17233b
   );
 }
@@ -1180,120 +1181,126 @@ body::before {
 .butterfly-body::after {
   content: "";
   position: absolute;
-  top: -6px;
+  top: -7px;
   width: 1px;
-  height: 10px;
-  background: #c5dcfa;
+  height: 11px;
+  background: #d8eaff;
   transform-origin: bottom;
 }
 
 .butterfly-body::before {
   left: 1px;
-  transform: rotate(-30deg);
+  transform: rotate(-32deg);
 }
 
 .butterfly-body::after {
   right: 1px;
-  transform: rotate(30deg);
+  transform: rotate(32deg);
 }
 
-/* WING SHAPE AND DETAILS */
+/* WINGS */
 
 .butterfly-wing {
   position: absolute;
   top: 3px;
-  width: 22px;
-  height: 30px;
+  width: 39px;
+  height: 48px;
   transform-style: preserve-3d;
   backface-visibility: visible;
 
   background:
     radial-gradient(
-      ellipse at 35% 25%,
-      #eaf4ff 0 4%,
-      transparent 9%
+      ellipse at 45% 30%,
+      #f0f7ff 0%,
+      transparent 12%
     ),
     radial-gradient(
-      ellipse at 60% 65%,
-      #9dc9ff 0 9%,
-      transparent 14%
+      ellipse at 55% 60%,
+      #9bcaff 0%,
+      transparent 35%
     ),
-    repeating-linear-gradient(
-      35deg,
-      transparent 0 5px,
-      rgba(225, 239, 255, 0.2) 5px 5.7px
-    ),
-    radial-gradient(
-      ellipse at 45% 45%,
-      #b8d9ff 0%,
-      #6399df 48%,
-      #274c87 82%,
-      #111b32 100%
+    linear-gradient(
+      135deg,
+      #d5eaff 0%,
+      #72aaff 30%,
+      #2865c5 65%,
+      #101b3c 100%
     );
 
-  border: 1px solid rgba(190, 220, 255, 0.8);
+  border: 1.3px solid rgba(205, 229, 255, 0.9);
+
   box-shadow:
-    inset 0 0 6px rgba(230, 242, 255, 0.35),
-    0 0 4px rgba(85, 150, 255, 0.2);
+    inset 0 0 9px rgba(235, 246, 255, 0.45),
+    0 0 5px rgba(85, 150, 255, 0.25);
 }
 
 /* LEFT WING */
 
 .wing-left {
   left: 0;
-  border-radius: 75% 25% 65% 35%;
+  border-radius: 85% 18% 65% 35%;
+
   clip-path: polygon(
     100% 48%,
-    78% 12%,
-    48% 0,
-    18% 8%,
-    0 35%,
-    8% 70%,
-    35% 100%,
-    75% 82%
+    86% 25%,
+    72% 8%,
+    52% 0,
+    30% 5%,
+    12% 20%,
+    0 43%,
+    8% 65%,
+    25% 85%,
+    48% 100%,
+    76% 88%
   );
+
   transform-origin: right center;
-  animation: butterfly-left-flap 0.24s ease-in-out infinite alternate;
+  animation: butterfly-left-flap 0.38s ease-in-out infinite alternate;
 }
 
 /* RIGHT WING */
 
 .wing-right {
   right: 0;
-  border-radius: 25% 75% 35% 65%;
+  border-radius: 18% 85% 35% 65%;
+
   clip-path: polygon(
     0 48%,
-    22% 12%,
-    52% 0,
-    82% 8%,
-    100% 35%,
-    92% 70%,
-    65% 100%,
-    25% 82%
+    14% 25%,
+    28% 8%,
+    48% 0,
+    70% 5%,
+    88% 20%,
+    100% 43%,
+    92% 65%,
+    75% 85%,
+    52% 100%,
+    24% 88%
   );
+
   transform-origin: left center;
-  animation: butterfly-right-flap 0.24s ease-in-out infinite alternate;
+  animation: butterfly-right-flap 0.38s ease-in-out infinite alternate;
 }
 
-/* NATURAL WING FLAPPING */
+/* WING MOVEMENT */
 
 @keyframes butterfly-left-flap {
   from {
-    transform: perspective(45px) rotateY(8deg) rotateZ(-5deg);
+    transform: perspective(65px) rotateY(8deg) rotateZ(-3deg);
   }
 
   to {
-    transform: perspective(45px) rotateY(72deg) rotateZ(7deg);
+    transform: perspective(65px) rotateY(62deg) rotateZ(5deg);
   }
 }
 
 @keyframes butterfly-right-flap {
   from {
-    transform: perspective(45px) rotateY(-8deg) rotateZ(5deg);
+    transform: perspective(65px) rotateY(-8deg) rotateZ(3deg);
   }
 
   to {
-    transform: perspective(45px) rotateY(-72deg) rotateZ(-7deg);
+    transform: perspective(65px) rotateY(-62deg) rotateZ(-5deg);
   }
 }
 
