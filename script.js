@@ -439,7 +439,7 @@ if (backgroundMusic) {
         3 * nextInverse * nextT ** 2 * path.controlY2 +
         nextT ** 3 * path.endY;
 
-      const angle = Math.atan2(nextY - y, nextX - x) * 180 / Math.PI;
+      const angle = Math.atan2(nextY - y, nextX - x) * 180 / Math.PI + 90;
 
       const bob = Math.sin(time / 700 + fly.phase) * 5;
 
