@@ -332,86 +332,59 @@ if (backgroundMusic) {
   });
 }
 
-// REALISTIC FIREFLY ANIMATION
-(function initFireflies() {
+// REALISTIC BUTTERFLY ANIMATION
+(function initButterflies() {
   const container = document.getElementById("fireflies");
 
   if (!container) return;
 
-  const fireflyCount = 14;
-  const fireflies = [];
+  const butterflyCount = 3;
+  const butterflies = [];
 
   function random(min, max) {
     return Math.random() * (max - min) + min;
   }
 
-  // CREATE FIREFLIES
-  for (let i = 0; i < fireflyCount; i++) {
-    const firefly = document.createElement("span");
-    firefly.className = "firefly";
+  for (let i = 0; i < butterflyCount; i++) {
+    const butterfly = document.createElement("span");
+    butterfly.className = "butterfly";
 
-    // Firefly body
     const body = document.createElement("span");
-    body.className = "firefly-body";
+    body.className = "butterfly-body";
 
-    // Wings
-    const wingLeft = document.createElement("span");
-    wingLeft.className = "firefly-wing wing-left";
+    const leftWing = document.createElement("span");
+    leftWing.className = "butterfly-wing wing-left";
 
-    const wingRight = document.createElement("span");
-    wingRight.className = "firefly-wing wing-right";
+    const rightWing = document.createElement("span");
+    rightWing.className = "butterfly-wing wing-right";
 
-    // Glowing abdomen
-    const glow = document.createElement("span");
-    glow.className = "firefly-glow";
+    butterfly.appendChild(leftWing);
+    butterfly.appendChild(rightWing);
+    butterfly.appendChild(body);
+    container.appendChild(butterfly);
 
-    body.appendChild(wingLeft);
-    body.appendChild(wingRight);
-    body.appendChild(glow);
-    firefly.appendChild(body);
-
-    container.appendChild(firefly);
-
-    fireflies.push({
-      element: firefly,
-      x: random(0, window.innerWidth),
-      y: random(0, window.innerHeight),
+    butterflies.push({
+      element: butterfly,
+      x: random(40, window.innerWidth - 40),
+      y: random(80, window.innerHeight - 80),
       phase: random(0, Math.PI * 2),
-      speed: random(0.35, 0.9),
-      amplitudeX: random(25, 90),
-      amplitudeY: random(20, 70),
-      rotation: random(-25, 25),
-      rotationSpeed: random(0.3, 1.2),
-      size: random(0.65, 1.2)
+      speed: random(0.18, 0.35),
+      rangeX: random(35, 85),
+      rangeY: random(25, 65),
+      rotation: random(-12, 12)
     });
-
-    firefly.style.left = "0";
-    firefly.style.top = "0";
-    firefly.style.transformOrigin = "center";
-    firefly.style.setProperty("--fly-size", firefly.style.fontSize);
-    firefly.style.setProperty("--fly-scale", firefly.style.transform);
-    firefly.style.opacity = random(0.55, 1);
-    body.style.transform = `scale(${fireflies[i].size})`;
   }
 
-  // NATURAL CURVED FLIGHT
   function animate(time) {
     const elapsed = time / 1000;
 
-    fireflies.forEach((fly) => {
+    butterflies.forEach((fly) => {
       const t = elapsed * fly.speed + fly.phase;
 
-      const moveX = Math.sin(t) * fly.amplitudeX;
-      const moveY = Math.cos(t * 0.8) * fly.amplitudeY;
+      const x = fly.x + Math.sin(t) * fly.rangeX;
+      const y = fly.y + Math.cos(t * 0.8) * fly.rangeY;
 
-      const driftX = Math.sin(t * 0.35) * 35;
-      const driftY = Math.cos(t * 0.45) * 25;
-
-      const x = fly.x + moveX + driftX;
-      const y = fly.y + moveY + driftY;
-
-      const rotation =
-        fly.rotation + Math.sin(t * 0.7) * 18;
+      const rotation = fly.rotation + Math.sin(t) * 12;
 
       fly.element.style.transform =
         `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
@@ -422,11 +395,10 @@ if (backgroundMusic) {
 
   requestAnimationFrame(animate);
 
-  // REPOSITION AFTER SCREEN RESIZE
   window.addEventListener("resize", () => {
-    fireflies.forEach((fly) => {
-      fly.x = random(0, window.innerWidth);
-      fly.y = random(0, window.innerHeight);
+    butterflies.forEach((fly) => {
+      fly.x = random(40, window.innerWidth - 40);
+      fly.y = random(80, window.innerHeight - 80);
     });
   });
 })();
