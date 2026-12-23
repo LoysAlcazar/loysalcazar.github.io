@@ -332,7 +332,7 @@ if (backgroundMusic) {
   });
 }
 
-// FIREFLY ANIMATION
+// REALISTIC FIREFLY ANIMATION
 (function initFireflies() {
   const container = document.getElementById("fireflies");
 
@@ -345,66 +345,88 @@ if (backgroundMusic) {
     return Math.random() * (max - min) + min;
   }
 
-  function setFireflyBrightness(firefly) {
-    const isGlowing = Math.random() > 0.35;
-
-    firefly.classList.toggle("glowing", isGlowing);
-    firefly.classList.toggle("dim", !isGlowing);
-  }
-
-  function moveFirefly(firefly) {
-    const x = random(0, window.innerWidth);
-    const y = random(0, window.innerHeight);
-
-    const duration = random(7000, 16000);
-
-    firefly.style.transitionDuration = `${duration}ms`;
-    firefly.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-
-    setFireflyBrightness(firefly);
-
-    setTimeout(() => {
-      moveFirefly(firefly);
-    }, duration);
-  }
-
   // CREATE FIREFLIES
   for (let i = 0; i < fireflyCount; i++) {
     const firefly = document.createElement("span");
-
     firefly.className = "firefly";
 
-    const startX = random(0, window.innerWidth);
-    const startY = random(0, window.innerHeight);
+    // Firefly body
+    const body = document.createElement("span");
+    body.className = "firefly-body";
+
+    // Wings
+    const wingLeft = document.createElement("span");
+    wingLeft.className = "firefly-wing wing-left";
+
+    const wingRight = document.createElement("span");
+    wingRight.className = "firefly-wing wing-right";
+
+    // Glowing abdomen
+    const glow = document.createElement("span");
+    glow.className = "firefly-glow";
+
+    body.appendChild(wingLeft);
+    body.appendChild(wingRight);
+    body.appendChild(glow);
+    firefly.appendChild(body);
+
+    container.appendChild(firefly);
+
+    fireflies.push({
+      element: firefly,
+      x: random(0, window.innerWidth),
+      y: random(0, window.innerHeight),
+      phase: random(0, Math.PI * 2),
+      speed: random(0.35, 0.9),
+      amplitudeX: random(25, 90),
+      amplitudeY: random(20, 70),
+      rotation: random(-25, 25),
+      rotationSpeed: random(0.3, 1.2),
+      size: random(0.65, 1.2)
+    });
 
     firefly.style.left = "0";
     firefly.style.top = "0";
-    firefly.style.transform =
-      `translate3d(${startX}px, ${startY}px, 0)`;
-
-    firefly.style.transitionDelay = `${random(0, 1500)}ms`;
-
-    container.appendChild(firefly);
-    fireflies.push(firefly);
+    firefly.style.transformOrigin = "center";
+    firefly.style.setProperty("--fly-size", firefly.style.fontSize);
+    firefly.style.setProperty("--fly-scale", firefly.style.transform);
+    firefly.style.opacity = random(0.55, 1);
+    body.style.transform = `scale(${fireflies[i].size})`;
   }
 
-  // START MOVEMENT
-  requestAnimationFrame(() => {
-    fireflies.forEach((firefly) => {
-      setTimeout(() => {
-        moveFirefly(firefly);
-      }, random(500, 3000));
+  // NATURAL CURVED FLIGHT
+  function animate(time) {
+    const elapsed = time / 1000;
+
+    fireflies.forEach((fly) => {
+      const t = elapsed * fly.speed + fly.phase;
+
+      const moveX = Math.sin(t) * fly.amplitudeX;
+      const moveY = Math.cos(t * 0.8) * fly.amplitudeY;
+
+      const driftX = Math.sin(t * 0.35) * 35;
+      const driftY = Math.cos(t * 0.45) * 25;
+
+      const x = fly.x + moveX + driftX;
+      const y = fly.y + moveY + driftY;
+
+      const rotation =
+        fly.rotation + Math.sin(t * 0.7) * 18;
+
+      fly.element.style.transform =
+        `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
     });
-  });
 
-  // ADJUST POSITIONS AFTER RESIZING
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+
+  // REPOSITION AFTER SCREEN RESIZE
   window.addEventListener("resize", () => {
-    fireflies.forEach((firefly) => {
-      const x = random(0, window.innerWidth);
-      const y = random(0, window.innerHeight);
-
-      firefly.style.transitionDuration = "2s";
-      firefly.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    fireflies.forEach((fly) => {
+      fly.x = random(0, window.innerWidth);
+      fly.y = random(0, window.innerHeight);
     });
   });
 })();
