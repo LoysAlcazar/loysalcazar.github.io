@@ -1164,3 +1164,81 @@ body::before {
   }
 }
 
+/* =====================================
+   DESKTOP / COMPUTER VIEW
+   ===================================== */
+
+@media (min-width: 1301px) {
+
+  /* HEADER */
+
+  .site-header {
+    max-width: 1360px;
+    padding: 0 40px;
+    gap: 50px;
+  }
+
+  .brand {
+    font-size: 28px;
+  }
+
+  nav {
+    gap: 32px;
+    padding-left: 30px;
+  }
+
+  nav a {
+    font-size: 15px;
+    gap: 7px;
+  }
+
+  .nav-icon {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    flex-basis: 15px;
+  }
+
+  /* HOME LAYOUT */
+
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+    gap: 65px;
+    padding-left: max(40px, calc((100vw - 1240px) / 2));
+    padding-right: max(40px, calc((100vw - 1240px) / 2));
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 5vw, 74px);
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .intro {
+    font-size: 16px;
+    max-width: 620px;
+  }
+
+  .portrait-wrap {
+    min-height: 470px;
+  }
+
+  .portrait {
+    width: 310px !important;
+    height: 310px !important;
+  }
+
+  .orbit {
+    width: 390px;
+    height: 390px;
+  }
+
+  .orbit-two {
+    width: 450px;
+    height: 450px;
+  }
+
+}
+
