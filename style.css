@@ -1140,8 +1140,9 @@ body::before {
 }
 
 
+
 /* =====================================
-   REALISTIC FIREFLY BACKGROUND
+   REALISTIC BUTTERFLY BACKGROUND
    ===================================== */
 
 .fireflies {
@@ -1153,105 +1154,63 @@ body::before {
   contain: layout style paint;
 }
 
-.firefly {
+.butterfly {
   position: absolute;
   left: 0;
   top: 0;
-  width: 18px;
-  height: 12px;
+  width: 30px;
+  height: 28px;
+  opacity: 0.72;
   pointer-events: none;
-  will-change: transform, opacity;
-  opacity: 0.85;
+  will-change: transform;
+  filter: drop-shadow(0 0 5px rgba(70, 145, 255, 0.35));
 }
 
-.firefly-body {
+.butterfly-body {
   position: absolute;
-  left: 5px;
-  top: 4px;
-  width: 9px;
-  height: 4px;
-  border-radius: 50% 45% 45% 50%;
-  background: linear-gradient(
-    90deg,
-    #7c7850,
-    #c0b77a,
-    #55523a
-  );
-  box-shadow: 0 0 2px rgba(210, 200, 130, 0.5);
+  left: 14px;
+  top: 5px;
+  width: 3px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(#b8d8ff, #263e70, #101b35);
+  z-index: 2;
 }
 
-/* LEFT AND RIGHT WINGS */
-
-.firefly-wing {
+.butterfly-wing {
   position: absolute;
-  top: 1px;
-  width: 7px;
-  height: 4px;
-  background: rgba(190, 210, 185, 0.48);
-  border: 0.5px solid rgba(220, 235, 205, 0.45);
-  border-radius: 90% 20% 80% 20%;
-  transform-origin: center;
-  animation: wing-flutter 0.12s infinite alternate;
+  top: 3px;
+  width: 14px;
+  height: 19px;
+  background:
+    radial-gradient(circle at 35% 30%, #d8eaff 0 5%, transparent 8%),
+    radial-gradient(circle at 65% 65%, #8bc0ff 0 8%, transparent 11%),
+    linear-gradient(145deg, #d4e8ff, #579cff 55%, #193b83);
+  border: 1px solid rgba(190, 220, 255, 0.7);
+  box-shadow: 0 0 5px rgba(75, 145, 255, 0.35);
 }
 
 .wing-left {
-  left: 3px;
-  transform: rotate(-28deg);
+  left: 1px;
+  border-radius: 90% 15% 75% 20%;
+  transform-origin: right center;
+  animation: butterfly-flap 0.35s ease-in-out infinite alternate;
 }
 
 .wing-right {
-  left: 8px;
-  transform: rotate(28deg) scaleX(-1);
+  right: 1px;
+  border-radius: 15% 90% 20% 75%;
+  transform-origin: left center;
+  animation: butterfly-flap 0.35s ease-in-out infinite alternate-reverse;
 }
 
-/* GLOWING ABDOMEN */
-
-.firefly-glow {
-  position: absolute;
-  left: 12px;
-  top: 3px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #dfff83;
-  box-shadow:
-    0 0 3px 1px rgba(220, 255, 130, 0.95),
-    0 0 8px 3px rgba(190, 255, 90, 0.65),
-    0 0 16px 5px rgba(170, 255, 70, 0.3);
-  animation: firefly-blink 3s ease-in-out infinite;
-}
-
-/* NATURAL LIGHT PULSING */
-
-@keyframes firefly-blink {
-  0%, 100% {
-    opacity: 0.12;
-    filter: brightness(0.7);
-  }
-
-  35% {
-    opacity: 1;
-    filter: brightness(1.5);
-  }
-
-  55% {
-    opacity: 0.35;
-  }
-
-  75% {
-    opacity: 0.9;
-  }
-}
-
-/* WING MOVEMENT */
-
-@keyframes wing-flutter {
+@keyframes butterfly-flap {
   from {
-    opacity: 0.25;
+    transform: scaleX(1) rotate(-8deg);
   }
 
   to {
-    opacity: 0.8;
+    transform: scaleX(0.25) rotate(12deg);
   }
 }
 
