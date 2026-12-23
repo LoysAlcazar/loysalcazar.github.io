@@ -1542,3 +1542,23 @@ body::before {
     font-size: 10px;
   }
 }
+@media (max-width: 600px) {
+  .site-header {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 8px;
+  }
+
+  .brand {
+    margin-right: auto;
+    flex-shrink: 0;
+  }
+
+  .site-header nav {
+    gap: 10px;
+  }
+
+  .site-header nav a {
+    flex-shrink: 0;
+  }
+}
