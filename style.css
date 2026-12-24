@@ -1544,8 +1544,8 @@ body::before {
 }
 @media (max-width: 600px) {
   .site-header {
-    padding-left: 4px;
-    padding-right: 5px;
+    padding-left: 12px;
+    padding-right: 12px;
     gap: 4px;
   }
 
