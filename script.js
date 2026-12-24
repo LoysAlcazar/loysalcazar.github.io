@@ -1,12 +1,18 @@
+/* =====================================
+   1. AUTOMATIC COPYRIGHT YEAR
+   ===================================== */
 
-// AUTOMATIC COPYRIGHT YEAR
 const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// PROFESSIONAL FADE PANEL NAVIGATION
+
+/* =====================================
+   2. PANEL NAVIGATION
+   ===================================== */
+
 const main = document.getElementById("panels");
 const panels = document.querySelectorAll("main > .panel");
 const navLinks = document.querySelectorAll("nav a");
@@ -14,6 +20,9 @@ const brand = document.querySelector(".brand");
 const heroButtons = document.querySelectorAll(".actions a");
 
 let navigationTimer = null;
+
+
+/* UPDATE ACTIVE NAVIGATION LINK */
 
 function updateActiveLink(target) {
   navLinks.forEach((link) => {
@@ -28,6 +37,9 @@ function updateActiveLink(target) {
     }
   });
 }
+
+
+/* NAVIGATE TO SELECTED PANEL */
 
 function goToPanel(target) {
   if (!main || !target) return;
@@ -62,7 +74,9 @@ function goToPanel(target) {
   }, 220);
 }
 
-// NAVIGATION LINKS
+
+/* NAVIGATION LINKS */
+
 navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
@@ -78,7 +92,9 @@ navLinks.forEach((link) => {
   });
 });
 
-// BRAND: RETURN TO HOME
+
+/* BRAND: RETURN TO HOME */
+
 if (brand) {
   brand.addEventListener("click", (event) => {
     event.preventDefault();
@@ -86,7 +102,9 @@ if (brand) {
   });
 }
 
-// HERO BUTTONS
+
+/* HERO BUTTONS */
+
 heroButtons.forEach((link) => {
   link.addEventListener("click", (event) => {
     const href = link.getAttribute("href");
@@ -102,7 +120,9 @@ heroButtons.forEach((link) => {
   });
 });
 
-// ACTIVE NAVIGATION ON SCROLL
+
+/* ACTIVE NAVIGATION ON SCROLL */
+
 function updateActiveNavigation() {
   if (!main || !panels.length) return;
 
@@ -126,7 +146,11 @@ if (main) {
   updateActiveNavigation();
 }
 
-// PROFESSIONAL TYPING ANIMATION
+
+/* =====================================
+   3. PROFESSIONAL TYPING ANIMATION
+   ===================================== */
+
 const typingText = document.getElementById("typing-text");
 
 if (typingText) {
@@ -168,7 +192,11 @@ if (typingText) {
   setTimeout(typeRole, 3000);
 }
 
-// INTERACTIVE SKILL DETAILS
+
+/* =====================================
+   4. SKILL DETAILS DATA
+   ===================================== */
+
 const skillData = {
   html: {
     number: "01",
@@ -238,6 +266,11 @@ const skillData = {
   }
 };
 
+
+/* =====================================
+   5. INTERACTIVE SKILL MODAL
+   ===================================== */
+
 const skillCards = document.querySelectorAll(".skill");
 const skillModal = document.getElementById("skill-modal");
 const skillClose = document.getElementById("skill-close");
@@ -246,6 +279,9 @@ const modalNumber = document.getElementById("skill-modal-number");
 const modalTitle = document.getElementById("skill-modal-title");
 const modalDescription = document.getElementById("skill-modal-description");
 const modalDetails = document.getElementById("skill-modal-details");
+
+
+/* OPEN SKILL MODAL */
 
 function openSkillModal(skillKey) {
   const skill = skillData[skillKey];
@@ -266,6 +302,9 @@ function openSkillModal(skillKey) {
   }
 }
 
+
+/* CLOSE SKILL MODAL */
+
 function closeSkillModal() {
   if (!skillModal) return;
 
@@ -274,15 +313,24 @@ function closeSkillModal() {
   document.body.style.overflow = "";
 }
 
+
+/* SKILL CARD CLICK EVENTS */
+
 skillCards.forEach((card) => {
   card.addEventListener("click", () => {
     openSkillModal(card.dataset.skill);
   });
 });
 
+
+/* CLOSE BUTTON */
+
 if (skillClose) {
   skillClose.addEventListener("click", closeSkillModal);
 }
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
 
 if (skillModal) {
   skillModal.addEventListener("click", (event) => {
@@ -292,24 +340,34 @@ if (skillModal) {
   });
 }
 
+
+/* CLOSE WITH ESCAPE KEY */
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeSkillModal();
   }
 });
 
-// HIDDEN BACKGROUND MUSIC
+
+/* =====================================
+   6. BACKGROUND MUSIC
+   ===================================== */
+
 const backgroundMusic = document.getElementById("backgroundMusic");
 
 if (backgroundMusic) {
   backgroundMusic.volume = 0.35;
 
-  // Attempt autoplay when website opens
+  /* ATTEMPT AUTOPLAY WHEN WEBSITE OPENS */
+
   backgroundMusic.play().catch((error) => {
     console.log("Autoplay was blocked by the browser:", error);
   });
 
-  // Start music after the visitor's first interaction if autoplay was blocked
+
+  /* START MUSIC AFTER FIRST USER INTERACTION */
+
   async function startBackgroundMusic() {
     if (!backgroundMusic.paused) return;
 
@@ -326,6 +384,9 @@ if (backgroundMusic) {
 
   document.addEventListener("pointerdown", startBackgroundMusic);
   document.addEventListener("keydown", startBackgroundMusic);
+
+
+  /* MUSIC FILE ERROR HANDLING */
 
   backgroundMusic.addEventListener("error", () => {
     console.error("Background music file could not be loaded.");
