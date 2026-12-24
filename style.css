@@ -1,5 +1,9 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+
+/* =====================================
+   1. ROOT VARIABLES AND GLOBAL STYLES
+   ===================================== */
 
 :root {
   --bg: #080d18;
@@ -33,7 +37,10 @@ body {
   isolation: isolate;
 }
 
-/* HEADER */
+
+/* =====================================
+   2. HEADER
+   ===================================== */
 
 .site-header {
   position: relative;
@@ -61,7 +68,10 @@ body {
   color: var(--blue);
 }
 
-/* NAVIGATION */
+
+/* =====================================
+   3. NAVIGATION
+   ===================================== */
 
 nav {
   display: flex;
@@ -127,7 +137,10 @@ nav a.active::after {
   width: 100%;
 }
 
-/* HORIZONTAL PANELS */
+
+/* =====================================
+   4. HORIZONTAL PANELS
+   ===================================== */
 
 main {
   position: relative;
@@ -167,7 +180,10 @@ main.is-transitioning {
   scroll-snap-stop: always;
 }
 
-/* HOME */
+
+/* =====================================
+   5. HOME / HERO SECTION
+   ===================================== */
 
 .hero {
   display: grid;
@@ -275,7 +291,10 @@ main.is-transitioning {
   letter-spacing: 1px;
 }
 
-/* PROFILE PHOTO */
+
+/* =====================================
+   6. PROFILE PHOTO
+   ===================================== */
 
 .portrait-wrap {
   position: relative;
@@ -321,7 +340,10 @@ main.is-transitioning {
   border-radius: 50% !important;
 }
 
-/* RADAR WAVE */
+
+/* =====================================
+   7. RADAR WAVE ANIMATION
+   ===================================== */
 
 .orbit {
   position: absolute;
@@ -370,7 +392,10 @@ main.is-transitioning {
   }
 }
 
-/* GENERAL SECTIONS */
+
+/* =====================================
+   8. GENERAL SECTIONS AND ABOUT
+   ===================================== */
 
 .section {
   padding: 55px 26px;
@@ -425,7 +450,10 @@ main.is-transitioning {
   color: var(--muted);
 }
 
-/* SKILLS */
+
+/* =====================================
+   9. TECHNICAL SKILLS
+   ===================================== */
 
 .skill-grid {
   display: grid;
@@ -484,7 +512,10 @@ main.is-transitioning {
   font-weight: 600;
 }
 
-/* PROJECTS */
+
+/* =====================================
+   10. PROJECTS
+   ===================================== */
 
 .project-grid {
   display: grid;
@@ -536,7 +567,10 @@ main.is-transitioning {
   font-size: 11px;
 }
 
-/* CONTACT */
+
+/* =====================================
+   11. CONTACT SECTION
+   ===================================== */
 
 #contact .section-heading {
   text-align: center;
@@ -606,6 +640,7 @@ main.is-transitioning {
   opacity: 0.35;
 }
 
+
 /* CONTACT ICON */
 
 #contact .contact-icon {
@@ -637,6 +672,7 @@ main.is-transitioning {
   max-height: 28px !important;
   object-fit: contain;
 }
+
 
 /* CONTACT TEXT */
 
@@ -689,7 +725,10 @@ nav a:focus-visible {
   outline-offset: 4px;
 }
 
-/* FOOTER */
+
+/* =====================================
+   12. FOOTER
+   ===================================== */
 
 footer {
   position: relative;
@@ -704,7 +743,10 @@ footer {
   text-align: center;
 }
 
-/* ANIMATIONS */
+
+/* =====================================
+   13. GENERAL ANIMATIONS
+   ===================================== */
 
 @keyframes fadeUp {
   from {
@@ -724,7 +766,10 @@ footer {
   }
 }
 
-/* TABLET */
+
+/* =====================================
+   14. TABLET RESPONSIVE
+   ===================================== */
 
 @media (max-width: 900px) {
   .site-header {
@@ -732,10 +777,10 @@ footer {
   }
 
   nav {
-  gap: 20px;
-  padding-left: 0;
-  margin-right: 75px;
-  transform: none;
+    gap: 20px;
+    padding-left: 0;
+    margin-right: 75px;
+    transform: none;
   }
 
   .hero {
@@ -764,7 +809,10 @@ footer {
   }
 }
 
-/* MOBILE */
+
+/* =====================================
+   15. MOBILE RESPONSIVE
+   ===================================== */
 
 @media (max-width: 600px) {
   body {
@@ -772,16 +820,16 @@ footer {
   }
 
   nav {
-  gap: 8px;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
-  margin-left: auto;
-  margin-right: 0;
-  padding-left: 0;
-  transform: translateX(16px);
-  flex-shrink: 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin-left: auto;
+    margin-right: 0;
+    padding-left: 0;
+    transform: translateX(16px);
+    flex-shrink: 0;
   }
-  
+
   nav {
     gap: 11px;
     flex-wrap: nowrap;
@@ -975,7 +1023,10 @@ footer {
   }
 }
 
-/* ACCESSIBILITY */
+
+/* =====================================
+   16. ACCESSIBILITY
+   ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -987,7 +1038,10 @@ footer {
   }
 }
 
-/* SKILL POPUP */
+
+/* =====================================
+   17. SKILL POPUP / MODAL
+   ===================================== */
 
 .skill-modal {
   position: fixed;
@@ -1054,7 +1108,10 @@ footer {
   cursor: pointer;
 }
 
-/* PROFESSIONAL MUSIC PLAYER */
+
+/* =====================================
+   18. PROFESSIONAL MUSIC PLAYER
+   ===================================== */
 
 .music-player {
   position: fixed;
@@ -1101,11 +1158,14 @@ footer {
 
 @keyframes musicPulse {
   50% {
-    opacity: 0.4;
+  opacity: 0.4;
   }
 }
 
-/* PROFESSIONAL BACKGROUND GLOW */
+
+/* =====================================
+   19. PROFESSIONAL BACKGROUND GLOW
+   ===================================== */
 
 body::before {
   content: "";
@@ -1140,12 +1200,10 @@ body::before {
 }
 
 
+/* =====================================
+   20. IPAD LANDSCAPE AND SMALL DESKTOP
+   ===================================== */
 
-
-
-
-
-/* IPAD LANDSCAPE AND SMALL DESKTOP */
 @media (min-width: 901px) and (max-width: 1300px) {
   .site-header {
     max-width: 1120px;
@@ -1164,8 +1222,9 @@ body::before {
   }
 }
 
+
 /* =====================================
-   PC / DESKTOP VIEW
+   21. PC / DESKTOP VIEW
    ===================================== */
 
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
@@ -1377,7 +1436,11 @@ body::before {
     font-size: 13px;
   }
 }
-/* PRACTICAL & WORKPLACE SKILLS */
+
+
+/* =====================================
+   22. PRACTICAL AND WORKPLACE SKILLS
+   ===================================== */
 
 .work-skills {
   margin-top: 42px;
@@ -1408,7 +1471,10 @@ body::before {
   font-size: 12px;
 }
 
-/* WORK OPPORTUNITIES */
+
+/* =====================================
+   23. WORK OPPORTUNITIES
+   ===================================== */
 
 .opportunity-grid {
   display: grid;
@@ -1476,7 +1542,10 @@ body::before {
   font-size: 11px;
 }
 
-/* LARGE DESKTOP */
+
+/* =====================================
+   24. LARGE DESKTOP OPPORTUNITIES
+   ===================================== */
 
 @media (min-width: 1301px) {
   .opportunity-grid {
@@ -1484,7 +1553,10 @@ body::before {
   }
 }
 
-/* IPAD AND TABLET */
+
+/* =====================================
+   25. IPAD AND TABLET OPPORTUNITIES
+   ===================================== */
 
 @media (min-width: 601px) and (max-width: 1300px) {
   .opportunity-grid {
@@ -1497,7 +1569,10 @@ body::before {
   }
 }
 
-/* MOBILE */
+
+/* =====================================
+   26. MOBILE WORK SKILLS AND OPPORTUNITIES
+   ===================================== */
 
 @media (max-width: 600px) {
   .work-skills {
@@ -1542,6 +1617,12 @@ body::before {
     font-size: 10px;
   }
 }
+
+
+/* =====================================
+   27. FINAL MOBILE HEADER ADJUSTMENTS
+   ===================================== */
+
 @media (max-width: 600px) {
   .site-header {
     padding-left: 12px;
