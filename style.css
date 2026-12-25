@@ -819,7 +819,7 @@ footer {
     overflow: hidden;
   }
 
-    nav {
+   nav {
     gap: 11px;
     flex-wrap: nowrap;
     justify-content: flex-end;
@@ -828,7 +828,7 @@ footer {
     padding-left: 0;
     transform: none;
     flex-shrink: 0;
-    }
+  }
 
   nav a {
     gap: 4px;
