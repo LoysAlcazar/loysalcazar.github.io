@@ -819,24 +819,16 @@ footer {
     overflow: hidden;
   }
 
-  nav {
-    gap: 8px;
+    nav {
+    gap: 11px;
     flex-wrap: nowrap;
     justify-content: flex-end;
     margin-left: auto;
     margin-right: 0;
     padding-left: 0;
-    transform: translateX(16px);
-    flex-shrink: 0;
-  }
-
-  nav {
-    gap: 11px;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    padding-left: 0;
     transform: none;
-  }
+    flex-shrink: 0;
+    }
 
   nav a {
     gap: 4px;
