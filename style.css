@@ -1311,41 +1311,21 @@ body::before {
     height: 340px !important;
   }
 
-  /* SMOOTHER RADAR WAVE */
+  /* SMOOTH RADAR WAVE - DESKTOP */
 
-  .orbit {
-    width: 420px;
-    height: 420px;
-    animation: radarWave 5.6s linear infinite;
-    transform: translate3d(-50%, -50%, 0) scale(0.72);
-    will-change: transform, opacity;
-  }
+.orbit {
+  width: 420px;
+  height: 420px;
+  animation: radarWave 5.2s ease-out infinite;
+  transform: translate(-50%, -50%) scale(0.72);
+  will-change: transform, opacity;
+}
 
-  .orbit-two {
-    width: 490px;
-    height: 490px;
-    animation-delay: 2.8s;
-  }
-
-  @keyframes radarWave {
-    0% {
-      transform: translate3d(-50%, -50%, 0) scale(0.72);
-      opacity: 0;
-    }
-
-    15% {
-      opacity: 0.7;
-    }
-
-    70% {
-      opacity: 0.3;
-    }
-
-    100% {
-      transform: translate3d(-50%, -50%, 0) scale(1.2);
-      opacity: 0;
-    }
-  }
+.orbit-two {
+  width: 490px;
+  height: 490px;
+  animation-delay: 2.6s;
+}
 
   /* GENERAL SECTIONS */
 
