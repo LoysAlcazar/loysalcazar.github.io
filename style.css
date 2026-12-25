@@ -1306,18 +1306,18 @@ body::before {
   /* SMOOTH RADAR WAVE - DESKTOP */
 
 .orbit {
-  width: 420px;
-  height: 420px;
-  animation: radarWave 5.2s ease-out infinite;
-  transform: translate(-50%, -50%) scale(0.72);
-  will-change: transform, opacity;
-}
+    width: 420px;
+    height: 420px;
+    animation: radarWave 5.2s ease-out infinite;
+    transform: translate(-50%, -50%) scale(0.72);
+    will-change: transform, opacity;
+  }
 
-.orbit-two {
-  width: 490px;
-  height: 490px;
-  animation-delay: 2.6s;
-}
+  .orbit-two {
+    width: 490px;
+    height: 490px;
+    animation-delay: 2.6s;
+  }
 
   /* GENERAL SECTIONS */
 
